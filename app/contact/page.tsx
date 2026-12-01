@@ -35,7 +35,7 @@ export default function ContactPage() {
                     <div>
                       <p className="text-eyebrow text-text-muted">Email</p>
                       <div className="mt-4">
-                        <Button href={contactDraftHref(site.email)}>
+                        <Button href={contactDraftHref(site.email)} variant="secondary" icon="arrow">
                           {site.email}
                         </Button>
                       </div>
@@ -48,7 +48,7 @@ export default function ContactPage() {
                             href={linkedin.href}
                             variant="secondary"
                             external
-                            showArrow
+                            icon="arrow"
                           >
                             Let&apos;s Connect
                           </Button>
@@ -62,7 +62,7 @@ export default function ContactPage() {
                           href={site.resume.href}
                           variant="secondary"
                           external
-                          showArrow
+                          icon="arrow"
                         >
                           Resume
                         </Button>

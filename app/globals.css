@@ -56,6 +56,12 @@
     var(--runner-red) 100%
   );
   --wash: linear-gradient(var(--wash-top), var(--wash-bottom));
+  /* Liquid-glass buttons. Labels use --ink. */
+  --ink: #0b0b0b;
+  --pink: #ff4f9a;
+  --violet: #b06ae0;
+  --blue: #4658d6;
+  --grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.3%200%200%200%200%20.3%200%200%200%200%20.35%200%200%200%20.55%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E");
   /* Button fill stops before pure blue so #1a1a1a label text stays ≥4.5:1. */
   --runner-accent: linear-gradient(
     100deg,
@@ -704,44 +710,19 @@
     color: var(--text);
   }
 
-  .runner-card-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    width: fit-content;
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--text);
+  .runner-card:hover .btn,
+  .runner-card:focus-visible .btn {
+    transform: translateY(-1px) scale(1.035);
   }
 
-  .runner-card-line {
-    position: relative;
-    display: block;
-    width: 56px;
-    height: 1px;
-    flex: none;
-    background: currentColor;
-    transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  .runner-card:hover .btn::before,
+  .runner-card:focus-visible .btn::before {
+    transform: translateX(16%);
   }
 
-  .runner-card-arrow {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    width: 8px;
-    height: 8px;
-    border-top: 1px solid currentColor;
-    border-right: 1px solid currentColor;
-    transform: translate(1px, -50%) rotate(45deg);
-  }
-
-  .runner-card:hover .runner-card-line,
-  .runner-card:focus-visible .runner-card-line {
-    width: 132px;
+  .runner-card:hover .btn .arrow,
+  .runner-card:focus-visible .btn .arrow {
+    transform: translateX(5px);
   }
 
   .runner-motion-card,
@@ -995,7 +976,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .runner-card .runner-layer,
-  .runner-card .runner-card-line,
   .site-footer .runner-layer {
     transition: none;
   }
@@ -1016,4 +996,173 @@
     opacity: 1;
     transform: none;
   }
+}
+
+@layer components {
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 58px;
+  min-height: 44px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 999px;
+  appearance: none;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(14px) saturate(1.8);
+  backdrop-filter: blur(14px) saturate(1.8);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+
+.btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -30% -25%;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(60% 90% at 28% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 62%);
+  opacity: 0.75;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.btn:hover,
+.btn.is-hover {
+  transform: translateY(-1px) scale(1.035);
+}
+
+.btn:hover::before,
+.btn.is-hover::before {
+  transform: translateX(16%);
+}
+
+.btn:active,
+.btn.is-pressed {
+  transform: scale(0.97);
+  transition-duration: 0.15s;
+}
+
+.btn:focus-visible,
+.btn.is-focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.btn .arrow {
+  width: 26px;
+  height: 12px;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.btn:hover .arrow,
+.btn.is-hover .arrow {
+  transform: translateX(5px);
+}
+
+.btn--primary {
+  background: var(--grain), linear-gradient(100deg, rgba(255, 79, 154, 0.58), rgba(176, 106, 224, 0.52) 55%, rgba(70, 88, 214, 0.58));
+  box-shadow:
+    inset 0 -10px 18px -6px rgba(70, 88, 214, 0.35),
+    inset 0 8px 14px -8px rgba(255, 255, 255, 0.8),
+    0 14px 30px -12px rgba(70, 88, 214, 0.55),
+    0 2px 6px rgba(11, 11, 11, 0.08);
+}
+
+.btn--secondary {
+  background: var(--grain), linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.2));
+  box-shadow:
+    inset 0 -8px 16px -8px rgba(176, 106, 224, 0.28),
+    inset 0 8px 14px -8px rgba(255, 255, 255, 0.9),
+    0 12px 26px -14px rgba(70, 88, 214, 0.4),
+    0 2px 6px rgba(11, 11, 11, 0.06);
+}
+
+.btn--secondary::after {
+  background: linear-gradient(120deg, rgba(255, 79, 154, 0.75), rgba(255, 255, 255, 0.55) 45%, rgba(70, 88, 214, 0.75));
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"],
+.btn.is-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Soft wash so glass is not sitting on a flat fill. */
+.btn-on-flat {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.btn-on-flat::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -16px -20px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: var(--grain), linear-gradient(115deg, var(--wash-top), #fde8f2 52%, var(--wash-bottom));
+}
+
+.btn-stage {
+  border-radius: 28px;
+  background: var(--grain), linear-gradient(120deg, var(--wash-top), var(--wash-bottom));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .btn--primary {
+    background: var(--grain), linear-gradient(100deg, #f7a3c8, #cfa4ea 55%, #a3aef0);
+  }
+
+  .btn--secondary {
+    background: var(--grain), #fbf6f4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn::before,
+  .btn .arrow {
+    transition: none;
+  }
+}
 }

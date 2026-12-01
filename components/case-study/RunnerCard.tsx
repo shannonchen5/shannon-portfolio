@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RunnerMotion } from "@/components/art/RunnerMotion";
+import { Button } from "@/components/ui/Button";
 import { highlightMetrics } from "@/components/ui/highlight";
 
 type RunnerCardProps = {
@@ -23,12 +24,9 @@ export function RunnerCard({ subtitle, title, ctaLabel, href }: RunnerCardProps)
           <p className="font-accent">{subtitle}</p>
           <h2 className="runner-card-title">{highlightMetrics(title)}</h2>
         </div>
-        <span className="runner-card-cta">
+        <Button as="span" variant="secondary" icon="arrow">
           {ctaLabel}
-          <span className="runner-card-line" aria-hidden="true">
-            <span className="runner-card-arrow" />
-          </span>
-        </span>
+        </Button>
       </div>
     </Link>
   );

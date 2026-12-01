@@ -181,8 +181,10 @@ export function AboutPageContent() {
               ))}
             </div>
 
-            <div className="mt-14 flex flex-wrap gap-3">
-              <Button href="/contact">Contact Me</Button>
+            <div className="btn-row mt-14">
+              <Button href="/contact" icon="arrow">
+                Contact Me
+              </Button>
               <Button href="/work" variant="secondary">
                 View Case Studies
               </Button>

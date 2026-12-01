@@ -2,7 +2,7 @@
 
 All three runner layers transition `transform` for `.9s` with `cubic-bezier(.2, .7, .2, 1)`.
 
-Set the rest transforms in CSS, not as SVG `transform` attributes, or the layers jump. Only animate `transform` and the CTA line `width`.
+Set the rest transforms in CSS, not as SVG `transform` attributes, or the layers jump. Only animate `transform`.
 
 ## Rest
 
@@ -16,9 +16,9 @@ Set the rest transforms in CSS, not as SVG `transform` attributes, or the layers
 - mid: `translateX(-26px)`
 - core: `translateX(10px)`
 
-## CTA line
+## CTA
 
-The line grows from `56px` to `132px` over `.5s` with the same easing.
+The label is a non-interactive secondary glass button with the arrow. Hovering or focusing the card uses the same button hover: scale `1.035`, the highlight slides, and the arrow moves `5px`.
 
 ## Reduced motion
 

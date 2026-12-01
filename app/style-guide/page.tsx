@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { RunnerMotion } from "@/components/art/RunnerMotion";
 import { RunnerCard } from "@/components/case-study/RunnerCard";
+import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Style guide",
@@ -139,6 +140,82 @@ export default function StyleGuidePage() {
       </section>
 
       <section className="mt-16">
+        <h2 className="text-h2 text-plum">Buttons</h2>
+        <p className="mt-3 max-w-2xl text-body text-text-muted">
+          Liquid glass. Buttons inherit Plus Jakarta Sans. Do not set a font on them. Labels stay exactly as written, in sentence or title case. Never all caps, and never letter-spaced uppercase.
+        </p>
+        <div className="btn-stage mt-8 grid gap-8 p-8 sm:grid-cols-2">
+          <figure>
+            <Button>Contact Me</Button>
+            <figcaption className="mt-3 text-sm text-text-muted">Primary</figcaption>
+          </figure>
+          <figure>
+            <Button variant="secondary">View Case Studies</Button>
+            <figcaption className="mt-3 text-sm text-text-muted">Secondary</figcaption>
+          </figure>
+          <figure>
+            <Button icon="arrow">Contact Me</Button>
+            <figcaption className="mt-3 text-sm text-text-muted">Primary with arrow</figcaption>
+          </figure>
+          <figure>
+            <Button className="is-hover" icon="arrow">
+              Contact Me
+            </Button>
+            <figcaption className="mt-3 text-sm text-text-muted">Hover, scale 1.035</figcaption>
+          </figure>
+          <figure>
+            <Button className="is-focus" icon="arrow">
+              Contact Me
+            </Button>
+            <figcaption className="mt-3 text-sm text-text-muted">Focus</figcaption>
+          </figure>
+          <figure>
+            <Button className="is-pressed" icon="arrow">
+              Contact Me
+            </Button>
+            <figcaption className="mt-3 text-sm text-text-muted">Pressed, scale .97</figcaption>
+          </figure>
+          <figure>
+            <Button disabled icon="arrow">
+              Contact Me
+            </Button>
+            <figcaption className="mt-3 text-sm text-text-muted">Disabled</figcaption>
+          </figure>
+        </div>
+        <div className="mt-8 max-w-2xl text-body text-text">
+          <p>Layers, back to front:</p>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            <li>Grain tile, then the pink-to-violet-to-blue fill on primary, or a white glass fill on secondary.</li>
+            <li>Backdrop blur 14px, saturate 1.8. The blur is not animated.</li>
+            <li>Specular highlight, a white radial gradient that slides on hover.</li>
+            <li>1px edge light, masked so only the rim shows. Secondary uses a pink-to-blue rim.</li>
+          </ul>
+          <p className="mt-4">
+            Hover moves transform only: the button lifts 1px and scales to 1.035 with cubic-bezier(.34, 1.56, .64, 1). The highlight slides 16%. The arrow nudges 5px. Press scales to .97. Focus is a 2px ink outline, 4px outside the pill. Height is 58px, and the tap target stays at least 44px.
+          </p>
+          <p className="mt-4">
+            One primary per view, for the main action. Every other action is secondary. Pair two buttons with an 18px gap and let them wrap. A case-study card that is already one link uses a non-interactive secondary button, and the card’s hover drives it.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="rounded-[var(--radius-media)] border border-border p-4">
+            <p className="text-eyebrow text-text">Do</p>
+            <p className="mt-3 text-body text-text">
+              Place buttons on grainy gradients, washes, or the runner artwork.
+            </p>
+          </div>
+          <div className="rounded-[var(--radius-media)] border border-border p-4">
+            <p className="text-eyebrow text-text">Don’t</p>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-body text-text">
+              <li>Don’t put them on a flat solid color.</li>
+              <li>Don’t stack more than two buttons in a row.</li>
+              <li>Don’t add drop shadows beyond the glass shadows.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-16">
         <h2 className="text-h2 text-plum">Runner motion</h2>
         <p className="mt-3 max-w-2xl text-body text-text">
           One silhouette from /images/runner-silhouette.svg, filled with the diagonal from pink #ff4f9a through red #ef4a2f, orange #f29a4a, and violet #b06ae0 to blue #4658d6. Three filtered layers, defined once and not animated:
@@ -202,7 +279,7 @@ export default function StyleGuidePage() {
           </li>
           <li className="rounded-[var(--radius-media)] border border-border p-4">
             <span className="text-eyebrow text-text-muted">3 · CTA</span>
-            <p className="mt-2">Sentence case, then a 1px line and an 8px arrowhead.</p>
+            <p className="mt-2">A secondary glass button with the arrow. The card is the link, so the button is a span.</p>
           </li>
           <li className="rounded-[var(--radius-media)] border border-border p-4">
             <span className="text-eyebrow text-text-muted">4 · Art</span>
@@ -223,7 +300,7 @@ export default function StyleGuidePage() {
             <li>Layers move transform over .9s, cubic-bezier(.2, .7, .2, 1).</li>
             <li>Rest: streak translate(-250px, 10px), mid translate(-75px, 4px), core translate(0, 0).</li>
             <li>Hover: streak translateX(-60px), mid translateX(-26px), core translateX(10px).</li>
-            <li>The CTA line grows from 56px to 132px over .5s.</li>
+            <li>The secondary button lifts, its highlight slides, and the arrow nudges 5px.</li>
             <li>Reduced motion removes the transitions.</li>
           </ul>
         </div>

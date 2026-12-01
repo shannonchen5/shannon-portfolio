@@ -49,14 +49,13 @@ export function WorkCard({ study, index = 0, layout = "default" }: WorkCardProps
         ) : null}
         <div className="mt-6">
           {layout === "feature" ? (
-            <Button href={`/work/${study.slug}`}>Read case study</Button>
+            <Button href={`/work/${study.slug}`} variant="secondary" icon="arrow">
+              Read case study
+            </Button>
           ) : (
-            <Link
-              href={`/work/${study.slug}`}
-              className="link-draw text-sm font-semibold text-plum"
-            >
+            <Button href={`/work/${study.slug}`} variant="secondary">
               View case study
-            </Link>
+            </Button>
           )}
         </div>
       </div>

@@ -49,9 +49,11 @@ export function HeroSection({
           <div className="mt-[var(--hero-gap)] flex w-0 min-w-full flex-col @min-[40rem]:grid @min-[40rem]:grid-cols-[minmax(0,1fr)_var(--hero-photo)] @min-[40rem]:items-start @min-[40rem]:gap-x-[var(--hero-gap)]">
             <div className="order-2 mt-[var(--hero-gap)] min-w-0 font-normal tracking-normal @min-[40rem]:order-none @min-[40rem]:mt-0">
               <p className="text-body text-text-muted">{intro}</p>
-              <div className="mt-[var(--hero-gap)] flex flex-wrap gap-3">
-                <Button href="#work">See selected work</Button>
-                <Button href="/contact" variant="secondary" showArrow={false}>
+              <div className="btn-row mt-[var(--hero-gap)]">
+                <Button href="#work" icon="arrow">
+                  See selected work
+                </Button>
+                <Button href="/contact" variant="secondary">
                   Contact
                 </Button>
               </div>

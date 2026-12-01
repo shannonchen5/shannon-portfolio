@@ -148,9 +148,11 @@ export function ContactForm() {
               {error}
             </p>
           ) : null}
-          <Button type="submit" disabled={status === "sending"}>
-            {status === "sending" ? "Sending…" : "Send message"}
-          </Button>
+          <div className="btn-on-flat">
+            <Button type="submit" icon="arrow" disabled={status === "sending"}>
+              {status === "sending" ? "Sending…" : "Send message"}
+            </Button>
+          </div>
         </div>
       )}
     </form>

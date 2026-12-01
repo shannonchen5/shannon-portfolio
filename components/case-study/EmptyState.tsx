@@ -14,7 +14,7 @@ export function EmptyState({ category }: EmptyStateProps) {
       <p className="mx-auto mt-4 max-w-md text-body text-text-muted">
         [Your copy here — a short note while this category is empty.]
       </p>
-      <div className="mt-8 flex justify-center">
+      <div className="btn-on-flat mx-auto mt-8">
         <Button href="/contact" variant="secondary">
           Get in touch
         </Button>

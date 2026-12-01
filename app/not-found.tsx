@@ -10,7 +10,9 @@ export default function NotFound() {
         That page doesn&apos;t exist. Head back home and pick another lane.
       </p>
       <div className="mt-8">
-        <Button href="/">Back home</Button>
+        <Button href="/" icon="arrow">
+          Back home
+        </Button>
       </div>
     </Section>
   );
