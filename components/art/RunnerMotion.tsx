@@ -38,9 +38,9 @@ const layouts: Record<
   hero: {
     align: "xMinYMid slice",
     runners: [
-      { x: 860, y: 150, rot: -5, scale: 0.7, opacity: 0.5, grad: "b" },
-      { x: 140, y: 540, rot: 4, scale: 0.85, opacity: 0.45, grad: "b" },
-      { x: 280, y: 390, rot: 0, scale: 1.2, opacity: 1, grad: "a" },
+      { x: 900, y: 300, rot: -6, scale: 0.5, opacity: 0.42, grad: "b" },
+      { x: 160, y: 420, rot: 5, scale: 0.55, opacity: 0.38, grad: "b" },
+      { x: 500, y: 340, rot: 0, scale: 0.72, opacity: 1, grad: "a" },
     ],
   },
   accent: {
@@ -130,9 +130,14 @@ export function RunnerMotion({
         {layout.runners.map((runner) => {
           const placement = `translate(${runner.x} ${runner.y}) rotate(${runner.rot + rotate}) scale(${runner.scale * scale}) translate(-367 -367)${flip ? " scale(-1 1) translate(-736 0)" : ""}`;
           const fill = `url(#runner-grad-${runner.grad})`;
+          const hoverLayers = variant === "hero";
           return (
             <g key={`${runner.x}-${runner.y}`} opacity={runner.opacity}>
-              <g transform={`translate(${trail * 300} 0)`} opacity="0.5">
+              <g
+                className={hoverLayers ? "runner-layer runner-layer-streak" : undefined}
+                transform={hoverLayers ? undefined : `translate(${trail * 300} 0)`}
+                opacity={hoverLayers ? undefined : 0.5}
+              >
                 <use
                   href="#runner-silhouette"
                   fill={fill}
@@ -140,7 +145,11 @@ export function RunnerMotion({
                   transform={placement}
                 />
               </g>
-              <g transform={`translate(${trail * 90} 0)`} opacity="0.55">
+              <g
+                className={hoverLayers ? "runner-layer runner-layer-mid" : undefined}
+                transform={hoverLayers ? undefined : `translate(${trail * 90} 0)`}
+                opacity={hoverLayers ? undefined : 0.55}
+              >
                 <use
                   href="#runner-silhouette"
                   fill={fill}
@@ -148,17 +157,21 @@ export function RunnerMotion({
                   transform={placement}
                 />
               </g>
-              <use
-                href="#runner-silhouette"
-                fill={fill}
-                filter="url(#runner-core)"
-                opacity="0.65"
-                transform={placement}
-              />
+              <g className={hoverLayers ? "runner-layer runner-layer-core" : undefined}>
+                <use
+                  href="#runner-silhouette"
+                  fill={fill}
+                  filter="url(#runner-core)"
+                  opacity={hoverLayers ? undefined : 0.65}
+                  transform={placement}
+                />
+              </g>
             </g>
           );
         })}
-        <rect width="1200" height="800" filter="url(#runner-paper)" />
+        {variant !== "hero" && (
+          <rect width="1200" height="800" filter="url(#runner-paper)" />
+        )}
       </svg>
     </div>
   );

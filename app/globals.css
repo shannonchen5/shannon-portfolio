@@ -593,8 +593,42 @@
   }
 
   .runner-motion-hero .runner-motion-fallback {
-    object-fit: cover;
-    object-position: left bottom;
+    display: none;
+  }
+
+  .runner-motion-hero .runner-motion-live {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin-left: 0;
+    overflow: visible;
+  }
+
+  /* The colored grain sits behind the intro's last line and the buttons.
+     Empty SVG space stays transparent so it matches the page. */
+  .hero-runners {
+    position: absolute;
+    z-index: 0;
+    top: 3.2rem;
+    right: -6%;
+    left: -14%;
+    height: 20rem;
+    overflow: visible;
+    pointer-events: none;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+      linear-gradient(to bottom, transparent, #000 6%, #000 90%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+      linear-gradient(to bottom, transparent, #000 6%, #000 90%, transparent);
+    mask-composite: intersect;
+  }
+
+  .hero-runners .runner-motion,
+  .hero-runners .runner-motion-live {
+    width: 100%;
+    height: 100%;
   }
 
   .runner-motion-accent .runner-motion-fallback {
@@ -731,8 +765,36 @@
   }
 
   .runner-card .runner-layer,
-  .site-footer .runner-layer {
+  .site-footer .runner-layer,
+  .runner-motion-hero .runner-layer {
     transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .runner-motion-hero .runner-layer-streak {
+    opacity: 0.5;
+    transform: translate(-25%, 1%);
+  }
+
+  .runner-motion-hero .runner-layer-mid {
+    opacity: 0.55;
+    transform: translate(-7.5%, 0.5%);
+  }
+
+  .runner-motion-hero .runner-layer-core {
+    opacity: 0.65;
+    transform: translate(0, 0);
+  }
+
+  #hero:hover .runner-motion-hero .runner-layer-streak {
+    transform: translate(-6%, 0);
+  }
+
+  #hero:hover .runner-motion-hero .runner-layer-mid {
+    transform: translate(-2%, 0);
+  }
+
+  #hero:hover .runner-motion-hero .runner-layer-core {
+    transform: translate(1%, 0);
   }
 
   .runner-card .runner-layer-streak,
@@ -969,7 +1031,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .runner-card .runner-layer,
-  .site-footer .runner-layer {
+  .site-footer .runner-layer,
+  .runner-motion-hero .runner-layer {
     transition: none;
   }
 }
