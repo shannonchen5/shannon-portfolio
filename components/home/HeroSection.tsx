@@ -20,10 +20,10 @@ export function HeroSection({
     >
       <div className="@container relative z-10 mx-auto w-full max-w-[var(--page-max)] px-[var(--page-gutter)]">
         <div className="relative w-full max-w-full text-hero [--hero-gap:clamp(1.25rem,2.4cqi,2rem)] [--hero-photo:min(28cqi,16rem)] @min-[40rem]:mx-auto @min-[40rem]:w-fit">
-          <h1 className="hero-name max-w-full text-plum">
+          <h1 className="hero-name max-w-full">
             <span className="relative block overflow-visible whitespace-nowrap">
               <STrackOval />
-              <span className="relative">
+              <span className="relative text-plum">
                 an
                 <img
                   src="/media/Home/tap.png?v=2"
@@ -36,7 +36,7 @@ export function HeroSection({
                   style={{ bottom: "calc(1.02em + 8px)" }}
                 />
               </span>
-              non Chen
+              <span className="text-plum">non Chen</span>
             </span>
           </h1>
 
@@ -45,7 +45,17 @@ export function HeroSection({
               <div className="hero-runners" aria-hidden>
                 <RunnerMotion variant="hero" />
               </div>
-              <p className="relative z-10 text-body text-text-muted">{intro}</p>
+              <p className="relative z-10 text-body text-text-muted">
+                {intro.split(/(runs)/i).map((part, index) =>
+                  part.toLowerCase() === "runs" ? (
+                    <span key={index} className="hl">
+                      {part}
+                    </span>
+                  ) : (
+                    part
+                  ),
+                )}
+              </p>
               <div className="btn-row relative z-10 mt-[var(--hero-gap)]">
                 <Button href="#work" icon="arrow">
                   See selected work

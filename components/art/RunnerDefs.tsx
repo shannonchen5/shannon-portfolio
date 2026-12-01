@@ -57,6 +57,13 @@ export function RunnerDefs() {
           <stop offset="0.68" stopColor="var(--runner-violet)" />
           <stop offset="1" stopColor="var(--runner-blue)" />
         </linearGradient>
+        <linearGradient id="plum-dense" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#c2186e" />
+          <stop offset="0.3" stopColor="#c43218" />
+          <stop offset="0.5" stopColor="#c46a16" />
+          <stop offset="0.68" stopColor="#7a32b0" />
+          <stop offset="1" stopColor="#2a38a8" />
+        </linearGradient>
         <linearGradient id="runner-grad-b" x1="1" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="var(--runner-blue)" />
           <stop offset="0.4" stopColor="var(--runner-violet-deep)" />
