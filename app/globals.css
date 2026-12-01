@@ -216,25 +216,11 @@
   }
 
   body {
-    background-color: var(--wash-bottom);
-    background-image: var(--wash);
-    background-attachment: fixed;
+    background-color: var(--bg);
     color: var(--text);
     font-family: var(--font-sans), system-ui, sans-serif;
     font-size: 1.0625rem;
     line-height: 1.6;
-  }
-
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.14;
-    mix-blend-mode: multiply;
-    background-image: url("/images/grain.png");
-    background-size: 160px 160px;
   }
 
   body > main,
@@ -1124,7 +1110,7 @@
   gap: 18px;
 }
 
-/* glass buttons sit on the page wash; no extra pill behind them */
+/* Style-guide stage only. The page itself stays white. */
 .btn-stage {
   border-radius: 28px;
   background: var(--grain), linear-gradient(120deg, var(--wash-top), var(--wash-bottom));
