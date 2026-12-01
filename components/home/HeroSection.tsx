@@ -45,17 +45,7 @@ export function HeroSection({
               <div className="hero-runners" aria-hidden>
                 <RunnerMotion variant="hero" />
               </div>
-              <p className="relative z-10 text-body text-text-muted">
-                {intro.split(/(runs)/i).map((part, index) =>
-                  part.toLowerCase() === "runs" ? (
-                    <span key={index} className="hl">
-                      {part}
-                    </span>
-                  ) : (
-                    part
-                  ),
-                )}
-              </p>
+              <p className="relative z-10 text-body text-text-muted">{intro}</p>
               <div className="btn-row relative z-10 mt-[var(--hero-gap)]">
                 <Button href="#work" icon="arrow">
                   See selected work

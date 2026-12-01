@@ -67,14 +67,19 @@ export function VideoPlayer({
         "media-round relative w-full max-w-full border-0 bg-transparent shadow-none",
         className,
       )}
-      style={{
-        aspectRatio,
-        backgroundImage: poster ? `url("${encodeURI(poster)}")` : undefined,
-        backgroundRepeat: "no-repeat",
-        backgroundPosition: objectPosition ?? "center center",
-        backgroundSize: fit === "cover" ? "cover" : "contain",
-      }}
+      style={{ aspectRatio }}
     >
+      {poster ? (
+        <img
+          src={poster}
+          alt=""
+          className={cn(
+            "pointer-events-none absolute inset-0 h-full w-full",
+            fit === "cover" ? "object-cover object-top" : "object-contain",
+          )}
+          style={objectPosition ? { objectPosition } : undefined}
+        />
+      ) : null}
       <video
         ref={ref}
         className={cn(

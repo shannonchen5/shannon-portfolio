@@ -390,7 +390,8 @@
   .media-round {
     overflow: hidden;
     border-radius: var(--radius-media);
-    background-color: transparent;
+    background-color: var(--bg);
+    isolation: isolate;
     border: 0;
     /* overflow:hidden does not clip a <video> layer in Chrome, which leaves a
        black row under the frame until the first picture is painted. */
@@ -400,9 +401,16 @@
   .media-frame {
     overflow: hidden;
     border-radius: var(--radius-media);
-    background-color: transparent;
+    background-color: var(--bg);
     border: 0;
     clip-path: inset(0 round var(--radius-media));
+    isolation: isolate;
+  }
+
+  /* White baked into mockups blends into the page so the frame disappears. */
+  .media-frame :is(img, video),
+  .media-round :is(img, video) {
+    mix-blend-mode: darken;
   }
 
   .media-square {
