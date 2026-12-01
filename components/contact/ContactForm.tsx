@@ -62,7 +62,7 @@ export function ContactForm() {
       className="relative rounded-3xl border border-border bg-surface p-6 sm:p-8"
       onSubmit={onSubmit}
     >
-      <h2 className="text-h2 text-text">Send a message</h2>
+      <h2 className="text-h2 text-plum">Send a message</h2>
 
       <div className="absolute -left-[9999px]" aria-hidden="true">
         <label htmlFor="company">Company</label>

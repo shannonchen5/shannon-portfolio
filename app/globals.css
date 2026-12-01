@@ -1259,9 +1259,10 @@
 .text-plum,
 .hover\:text-plum:hover,
 .hover\:text-plum:focus-visible,
+.runner-card-title,
 html:not([data-brand]) .site-footer-link:hover,
 html:not([data-brand]) .site-footer-link:focus-visible {
-  background-image: url("/images/runner-grain.svg?v=2");
+  background-image: url("/images/runner-grain.svg?v=3");
   background-size: 100vw auto;
   background-repeat: no-repeat;
   background-attachment: fixed;
@@ -1272,12 +1273,11 @@ html:not([data-brand]) .site-footer-link:focus-visible {
   -webkit-text-fill-color: transparent;
 }
 
-[data-brand] .text-plum,
-[data-brand] .hover\:text-plum:hover,
-[data-brand] .hover\:text-plum:focus-visible {
+.text-plum .hl,
+.runner-card-title .hl {
   background-image: none;
   background-clip: border-box;
   -webkit-background-clip: border-box;
-  color: var(--plum);
+  color: var(--text);
   -webkit-text-fill-color: currentColor;
 }
