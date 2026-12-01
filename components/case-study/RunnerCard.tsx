@@ -24,7 +24,7 @@ export function RunnerCard({ subtitle, title, ctaLabel, href }: RunnerCardProps)
           <p className="font-accent">{subtitle}</p>
           <h2 className="runner-card-title">{highlightMetrics(title)}</h2>
         </div>
-        <Button as="span" variant="secondary" icon="arrow">
+        <Button as="span" variant="secondary" icon="arrow" className="runner-card-cta">
           {ctaLabel}
         </Button>
       </div>

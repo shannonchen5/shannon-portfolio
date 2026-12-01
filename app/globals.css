@@ -635,7 +635,7 @@
     padding: 30px 36px;
     overflow: hidden;
     border-radius: 28px;
-    border: 1px solid var(--text);
+    border: 0;
     background: linear-gradient(180deg, #eef4fc, #fdf1f1);
     color: var(--text);
     text-decoration: none;
@@ -675,6 +675,7 @@
     display: flex;
     flex: 1;
     flex-direction: column;
+    align-items: flex-start;
     gap: 40px;
     max-width: min(820px, 72%);
   }
@@ -694,6 +695,12 @@
     line-height: 1.03;
     text-wrap: balance;
     color: var(--text);
+  }
+
+  .runner-card-cta {
+    align-self: flex-start;
+    width: max-content;
+    max-width: 100%;
   }
 
   .runner-card:hover .btn,
