@@ -63,16 +63,6 @@
   --blue: #4658d6;
   --grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.3%200%200%200%200%20.3%200%200%200%200%20.35%200%200%200%20.55%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E");
   /* Button fill stops before pure blue so #1a1a1a label text stays ≥4.5:1. */
-  /* Same runner hues, pulled darker so the type stays dense. */
-  --plum-grad: linear-gradient(
-    105deg,
-    #d41470 0%,
-    #d23a1c 28%,
-    #d4781c 48%,
-    #8a38c0 70%,
-    #2e3cb8 100%
-  );
-  --grain-dense: url("/images/grain-dense.svg");
   --runner-accent: linear-gradient(
     100deg,
     var(--runner-pink),
@@ -920,12 +910,12 @@
 
   html:not([data-brand]) .site-footer-icon:hover svg :is(path, rect, circle, line, polyline),
   html:not([data-brand]) .site-footer-icon:focus-visible svg :is(path, rect, circle, line, polyline) {
-    stroke: url("#plum-dense");
+    stroke: url("#runner-grad-a");
   }
 
   html:not([data-brand]) .site-footer-icon:hover svg [fill="currentColor"],
   html:not([data-brand]) .site-footer-icon:focus-visible svg [fill="currentColor"] {
-    fill: url("#plum-dense");
+    fill: url("#runner-grad-a");
     stroke: none;
   }
 
@@ -1271,11 +1261,11 @@
 .hover\:text-plum:focus-visible,
 html:not([data-brand]) .site-footer-link:hover,
 html:not([data-brand]) .site-footer-link:focus-visible {
-  background-image: var(--grain-dense), var(--plum-grad);
-  background-size: 110px 110px, 100vw 100vh;
-  background-repeat: repeat, no-repeat;
-  background-attachment: scroll, fixed;
-  background-position: center, center;
+  background-image: url("/images/runner-grain.svg");
+  background-size: 100vw auto;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: left top;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
