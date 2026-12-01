@@ -31,7 +31,12 @@ export function Nav() {
   }, []);
 
   return (
-    <header className={cn("site-nav", scrolled && "is-scrolled")}>
+    <header
+      className={cn(
+        "site-nav sticky top-0 z-50 text-[var(--ink)] backdrop-blur-[32px] backdrop-saturate-[1.8]",
+        scrolled ? "is-scrolled bg-white/42" : "bg-white/30",
+      )}
+    >
       <nav
         className="mx-auto flex h-16 w-full max-w-[var(--page-max)] items-center justify-between px-[var(--page-gutter)]"
         aria-label="Primary"
