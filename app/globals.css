@@ -1261,7 +1261,7 @@
 .hover\:text-plum:focus-visible,
 html:not([data-brand]) .site-footer-link:hover,
 html:not([data-brand]) .site-footer-link:focus-visible {
-  background-image: url("/images/runner-grain.svg");
+  background-image: url("/images/runner-grain.svg?v=2");
   background-size: 100vw auto;
   background-repeat: no-repeat;
   background-attachment: fixed;

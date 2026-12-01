@@ -1,17 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="640" viewBox="0 0 1800 640">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0.2">
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ff4f9a"/>
-      <stop offset="0.3" stop-color="#ef4a2f"/>
-      <stop offset="0.5" stop-color="#f29a4a"/>
-      <stop offset="0.68" stop-color="#b06ae0"/>
-      <stop offset="1" stop-color="#4658d6"/>
+      <stop offset="1" stop-color="#b06ae0"/>
     </linearGradient>
     <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.004" numOctaves="2" seed="2" result="w"/>
-      <feDisplacementMap in="SourceGraphic" in2="w" scale="14" result="d"/>
-      <feGaussianBlur in="d" stdDeviation="0.6" result="b"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="7" stitchTiles="stitch" result="n"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.003" numOctaves="2" seed="2" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="4" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="0.25" result="b"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="7" stitchTiles="stitch" result="n"/>
       <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 7 -2.35" result="g"/>
       <feComposite in="b" in2="g" operator="in"/>
     </filter>
