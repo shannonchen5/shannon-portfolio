@@ -1,14 +1,12 @@
-import { useId } from "react";
 import { cn } from "@/lib/cn";
-import { RUNNER_SILHOUETTE } from "./runner-silhouette";
 
-type RunnerVariant = "hero" | "footer" | "accent";
+type RunnerVariant = "hero" | "footer" | "accent" | "card";
 
 type RunnerMotionProps = {
   variant?: RunnerVariant;
-  /** Multiplies each runner’s base scale. */
+  /** Multiplies each runner’s base scale. Ignored by the card variant. */
   scale?: number;
-  /** Extra rotation, in degrees, added to each runner. */
+  /** Extra rotation, in degrees, added to each runner. Ignored by the card variant. */
   rotate?: number;
   opacity?: number;
   /** Mirror the silhouette. Streaks stay behind the direction it faces. */
@@ -26,7 +24,7 @@ type Placement = {
 };
 
 const layouts: Record<
-  RunnerVariant,
+  Exclude<RunnerVariant, "card">,
   { align: string; runners: Placement[] }
 > = {
   footer: {
@@ -56,8 +54,9 @@ const layouts: Record<
 };
 
 /**
- * Grainy watercolor runners. Filters live once in <defs> and are not animated.
- * Mobile and reduced-motion use the pre-rendered still.
+ * Grainy watercolor runners. Filters live once in RunnerDefs and are not animated.
+ * The card variant’s rest position is CSS, so hover can move the layers.
+ * Mobile and reduced-motion use the pre-rendered still, except the card.
  */
 export function RunnerMotion({
   variant = "footer",
@@ -67,7 +66,45 @@ export function RunnerMotion({
   flip = false,
   className,
 }: RunnerMotionProps) {
-  const id = useId().replace(/:/g, "");
+  if (variant === "card") {
+    return (
+      <div
+        className={cn("runner-motion runner-motion-card", className)}
+        style={{ opacity }}
+        aria-hidden
+      >
+        <svg
+          className="runner-motion-live"
+          viewBox="0 0 736 736"
+          preserveAspectRatio="xMidYMid meet"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g className="runner-layer runner-layer-streak">
+            <use
+              href="#runner-silhouette"
+              fill="url(#runner-grad-a)"
+              filter="url(#runner-streak)"
+            />
+          </g>
+          <g className="runner-layer runner-layer-mid">
+            <use
+              href="#runner-silhouette"
+              fill="url(#runner-grad-a)"
+              filter="url(#runner-mid)"
+            />
+          </g>
+          <g className="runner-layer runner-layer-core">
+            <use
+              href="#runner-silhouette"
+              fill="url(#runner-grad-a)"
+              filter="url(#runner-core)"
+            />
+          </g>
+        </svg>
+      </div>
+    );
+  }
+
   const layout = layouts[variant];
   const trail = flip ? 1 : -1;
 
@@ -90,68 +127,38 @@ export function RunnerMotion({
         preserveAspectRatio={layout.align}
         xmlns="http://www.w3.org/2000/svg"
       >
-        <defs>
-          <linearGradient id={`${id}-a`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--runner-pink)" />
-            <stop offset="0.3" stopColor="var(--runner-red)" />
-            <stop offset="0.5" stopColor="var(--runner-orange)" />
-            <stop offset="0.68" stopColor="var(--runner-violet)" />
-            <stop offset="1" stopColor="var(--runner-blue)" />
-          </linearGradient>
-          <linearGradient id={`${id}-b`} x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--runner-blue)" />
-            <stop offset="0.4" stopColor="var(--runner-violet-deep)" />
-            <stop offset="0.7" stopColor="var(--runner-pink)" />
-            <stop offset="1" stopColor="var(--runner-red)" />
-          </linearGradient>
-          <filter id={`${id}-streak`} x="-80%" y="-40%" width="260%" height="180%">
-            <feGaussianBlur stdDeviation="75 6" result="b" />
-            <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="n" />
-            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -3.8" result="g" />
-            <feComposite in="b" in2="g" operator="in" />
-          </filter>
-          <filter id={`${id}-mid`} x="-50%" y="-40%" width="200%" height="180%">
-            <feGaussianBlur stdDeviation="25 4" result="b" />
-            <feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="2" seed="9" result="n" />
-            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 8 -3.2" result="g" />
-            <feComposite in="b" in2="g" operator="in" />
-          </filter>
-          <filter id={`${id}-core`} x="-20%" y="-20%" width="140%" height="140%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.05 0.03" numOctaves="2" seed="2" result="w" />
-            <feDisplacementMap in="SourceGraphic" in2="w" scale="6" result="d" />
-            <feGaussianBlur in="d" stdDeviation="4 2" result="b" />
-            <feTurbulence type="fractalNoise" baseFrequency="2" numOctaves="1" seed="7" result="n" />
-            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -3.4" result="g" />
-            <feComposite in="b" in2="g" operator="in" />
-          </filter>
-          <filter id={`${id}-paper`} x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="1" />
-            <feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .55  0 0 0 .16 0" />
-          </filter>
-          <path id={`${id}-runner`} d={RUNNER_SILHOUETTE} />
-        </defs>
         {layout.runners.map((runner) => {
           const placement = `translate(${runner.x} ${runner.y}) rotate(${runner.rot + rotate}) scale(${runner.scale * scale}) translate(-367 -367)${flip ? " scale(-1 1) translate(-736 0)" : ""}`;
-          const fill = `url(#${id}-${runner.grad})`;
+          const fill = `url(#runner-grad-${runner.grad})`;
           return (
             <g key={`${runner.x}-${runner.y}`} opacity={runner.opacity}>
               <g transform={`translate(${trail * 300} 0)`} opacity="0.5">
-                <use href={`#${id}-runner`} fill={fill} filter={`url(#${id}-streak)`} transform={placement} />
+                <use
+                  href="#runner-silhouette"
+                  fill={fill}
+                  filter="url(#runner-streak)"
+                  transform={placement}
+                />
               </g>
               <g transform={`translate(${trail * 90} 0)`} opacity="0.55">
-                <use href={`#${id}-runner`} fill={fill} filter={`url(#${id}-mid)`} transform={placement} />
+                <use
+                  href="#runner-silhouette"
+                  fill={fill}
+                  filter="url(#runner-mid)"
+                  transform={placement}
+                />
               </g>
               <use
-                href={`#${id}-runner`}
+                href="#runner-silhouette"
                 fill={fill}
-                filter={`url(#${id}-core)`}
+                filter="url(#runner-core)"
                 opacity="0.65"
                 transform={placement}
               />
             </g>
           );
         })}
-        <rect width="1200" height="800" filter={`url(#${id}-paper)`} />
+        <rect width="1200" height="800" filter="url(#runner-paper)" />
       </svg>
     </div>
   );

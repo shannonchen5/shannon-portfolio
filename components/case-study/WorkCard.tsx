@@ -29,12 +29,12 @@ export function WorkCard({ study, index = 0, layout = "default" }: WorkCardProps
     >
       <div>
         <p className="text-eyebrow text-plum">
-          <span className="tag-accent">{study.category}</span>
+          {study.category.charAt(0).toUpperCase() + study.category.slice(1)}
         </p>
         <h3 className="mt-4 text-h2">
           <Link
             href={`/work/${study.slug}`}
-            className="link-highlight link-highlight-lg text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--runner-blue)]"
+            className="text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--runner-blue)]"
           >
             {study.title}
           </Link>
@@ -42,7 +42,7 @@ export function WorkCard({ study, index = 0, layout = "default" }: WorkCardProps
         <p className="mt-4 max-w-xl text-body text-text-muted">{study.summary}</p>
         {keyStat ? (
           <p className="mt-4 text-sm font-semibold text-text">
-            <span className="text-mark">
+            <span className="hl">
               {keyStat.value} {keyStat.label}
             </span>
           </p>

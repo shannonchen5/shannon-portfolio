@@ -6,6 +6,7 @@ import { useReducedMotion } from "motion/react";
 import type { CaseStudy } from "@/content/case-studies/_schema";
 import { PreviewMedia } from "@/components/case-study/PreviewMedia";
 import { Button } from "@/components/ui/Button";
+import { highlightMetrics } from "@/components/ui/highlight";
 import { cn } from "@/lib/cn";
 
 type StickyCaseStackProps = {
@@ -139,9 +140,9 @@ export function StickyCaseStack({ studies, title }: StickyCaseStackProps) {
                 <h2 className="text-h1">
                   <Link
                     href={`/work/${study.slug}`}
-                    className="link-highlight link-highlight-lg text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--runner-blue)]"
+                    className="text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--runner-blue)]"
                   >
-                    {study.title}
+                    {highlightMetrics(study.title)}
                   </Link>
                 </h2>
                 <p className="mt-5 text-body text-text-muted">{study.summary}</p>
