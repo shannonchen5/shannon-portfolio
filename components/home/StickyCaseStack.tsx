@@ -146,7 +146,7 @@ export function StickyCaseStack({ studies, title }: StickyCaseStackProps) {
                   </Link>
                 </h2>
                 <p className="mt-5 text-body text-text-muted">{study.summary}</p>
-                <div className="btn-on-flat mt-8">
+                <div className="mt-8">
                   <Button href={`/work/${study.slug}`} variant="secondary" icon="arrow">
                     Read case study
                   </Button>

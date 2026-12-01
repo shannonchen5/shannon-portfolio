@@ -148,11 +148,9 @@ export function ContactForm() {
               {error}
             </p>
           ) : null}
-          <div className="btn-on-flat">
-            <Button type="submit" icon="arrow" disabled={status === "sending"}>
-              {status === "sending" ? "Sending…" : "Send message"}
-            </Button>
-          </div>
+          <Button type="submit" icon="arrow" disabled={status === "sending"}>
+            {status === "sending" ? "Sending…" : "Send message"}
+          </Button>
         </div>
       )}
     </form>

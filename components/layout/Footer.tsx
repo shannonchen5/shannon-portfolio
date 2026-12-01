@@ -24,7 +24,7 @@ export function Footer() {
               {site.name}
             </Link>
             <h2 className="site-footer-blurb">Thanks for visiting</h2>
-            <div className="btn-on-flat mt-5">
+            <div className="mt-5">
               <Button href="/contact" variant="secondary" icon="arrow">
                 Contact Me
               </Button>
