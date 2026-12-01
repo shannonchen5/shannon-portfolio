@@ -1012,8 +1012,8 @@
   color: var(--ink);
   text-decoration: none;
   cursor: pointer;
-  -webkit-backdrop-filter: blur(14px) saturate(1.8);
-  backdrop-filter: blur(14px) saturate(1.8);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
   transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
 }
 
@@ -1082,25 +1082,21 @@
 }
 
 .btn--primary {
-  background: var(--grain), linear-gradient(100deg, rgba(255, 79, 154, 0.58), rgba(176, 106, 224, 0.52) 55%, rgba(70, 88, 214, 0.58));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46));
   box-shadow:
-    inset 0 -10px 18px -6px rgba(70, 88, 214, 0.35),
-    inset 0 8px 14px -8px rgba(255, 255, 255, 0.8),
-    0 14px 30px -12px rgba(70, 88, 214, 0.55),
-    0 2px 6px rgba(11, 11, 11, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 24px -12px rgba(11, 11, 11, 0.28),
+    0 1px 2px rgba(11, 11, 11, 0.06);
 }
 
 .btn--secondary {
-  background: var(--grain), linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.2));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.22));
   box-shadow:
-    inset 0 -8px 16px -8px rgba(176, 106, 224, 0.28),
-    inset 0 8px 14px -8px rgba(255, 255, 255, 0.9),
-    0 12px 26px -14px rgba(70, 88, 214, 0.4),
-    0 2px 6px rgba(11, 11, 11, 0.06);
-}
-
-.btn--secondary::after {
-  background: linear-gradient(120deg, rgba(255, 79, 154, 0.75), rgba(255, 255, 255, 0.55) 45%, rgba(70, 88, 214, 0.75));
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 20px -14px rgba(11, 11, 11, 0.22),
+    0 1px 2px rgba(11, 11, 11, 0.05);
 }
 
 .btn:disabled,
@@ -1120,16 +1116,56 @@
 /* Style-guide stage only. The page itself stays white. */
 .btn-stage {
   border-radius: 28px;
-  background: var(--grain), linear-gradient(120deg, var(--wash-top), var(--wash-bottom));
+  background: linear-gradient(120deg, var(--wash-top), var(--wash-bottom));
+}
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  color: var(--ink);
+  background: rgba(255, 253, 250, 0.72);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.site-nav.is-scrolled {
+  background: rgba(255, 253, 250, 0.84);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 28px -18px rgba(11, 11, 11, 0.28);
+}
+
+.site-nav-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.site-nav-sheet {
+  background: rgba(255, 253, 250, 0.86);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: blur(28px) saturate(1.6);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .btn--primary {
-    background: var(--grain), linear-gradient(100deg, #f7a3c8, #cfa4ea 55%, #a3aef0);
-  }
-
-  .btn--secondary {
-    background: var(--grain), #fbf6f4;
+  .btn--primary,
+  .btn--secondary,
+  .site-nav,
+  .site-nav-menu,
+  .site-nav-sheet {
+    background: rgba(255, 253, 250, 0.96);
   }
 }
 

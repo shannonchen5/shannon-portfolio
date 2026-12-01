@@ -185,10 +185,10 @@ export default function StyleGuidePage() {
         <div className="mt-8 max-w-2xl text-body text-text">
           <p>Layers, back to front:</p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
-            <li>Grain tile, then the pink-to-violet-to-blue fill on primary, or a white glass fill on secondary.</li>
-            <li>Backdrop blur 14px, saturate 1.8. The blur is not animated.</li>
-            <li>Specular highlight, a white radial gradient that slides on hover.</li>
-            <li>1px edge light, masked so only the rim shows. Secondary uses a pink-to-blue rim.</li>
+            <li>Clear frost. Primary is a little more opaque than secondary. No grain fill.</li>
+            <li>Backdrop blur 22px, saturate 1.8. The blur is not animated.</li>
+            <li>Specular highlight, a white sheen along the top that slides on hover.</li>
+            <li>1px light rim. A soft neutral shadow sits under the pill.</li>
           </ul>
           <p className="mt-4">
             Hover moves transform only: the button lifts 1px and scales to 1.035 with cubic-bezier(.34, 1.56, .64, 1). The highlight slides 16%. The arrow nudges 5px. Press scales to .97. Focus is a 2px ink outline, 4px outside the pill. Height is 58px, and the tap target stays at least 44px.
@@ -201,7 +201,7 @@ export default function StyleGuidePage() {
           <div className="rounded-[var(--radius-media)] border border-border p-4">
             <p className="text-eyebrow text-text">Do</p>
             <p className="mt-3 text-body text-text">
-              Place buttons on grainy gradients, washes, or the runner artwork.
+              Place buttons on content, washes, or the runner artwork so the frost has something to blur.
             </p>
           </div>
           <div className="rounded-[var(--radius-media)] border border-border p-4">
