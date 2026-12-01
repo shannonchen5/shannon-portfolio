@@ -18,7 +18,9 @@ type StickyCaseStackProps = {
 function CaseStudiesHeading({ title }: { title: string }) {
   return (
     <div className="mx-auto w-full max-w-[var(--page-max)] px-[var(--page-gutter)]">
-      <h2 className="text-h2 text-plum">{title}</h2>
+      <h2 className="text-h2 text-plum underline decoration-1 underline-offset-[0.16em]">
+        {title}
+      </h2>
     </div>
   );
 }
