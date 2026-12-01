@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #fffdfa;
+  --bg: #f2ece3;
   --surface: #fff9f3;
   --border: #eadfce;
   /* Body copy — near-black (not plum); ≥4.5:1 on bg / surface */
