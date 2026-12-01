@@ -31,6 +31,38 @@
   --page-max: 100rem;
   --page-gutter: 1.25rem;
   --font-sans: var(--font-plus-jakarta);
+  /* Runner artwork only. Body text stays --text. */
+  --runner-pink: #ff4f9a;
+  --runner-red: #ef4a2f;
+  --runner-orange: #f29a4a;
+  --runner-violet: #b06ae0;
+  --runner-violet-deep: #7b6be0;
+  --runner-blue: #4658d6;
+  --wash-top: #eef4fc;
+  --wash-bottom: #fdf1f1;
+  --runner-grad-a: linear-gradient(
+    to bottom right,
+    var(--runner-pink) 0%,
+    var(--runner-red) 30%,
+    var(--runner-orange) 50%,
+    var(--runner-violet) 68%,
+    var(--runner-blue) 100%
+  );
+  --runner-grad-b: linear-gradient(
+    to bottom left,
+    var(--runner-blue) 0%,
+    var(--runner-violet-deep) 40%,
+    var(--runner-pink) 70%,
+    var(--runner-red) 100%
+  );
+  --wash: linear-gradient(var(--wash-top), var(--wash-bottom));
+  /* Button fill stops before pure blue so #1a1a1a label text stays ≥4.5:1. */
+  --runner-accent: linear-gradient(
+    100deg,
+    var(--runner-pink),
+    var(--runner-violet) 58%,
+    color-mix(in srgb, var(--runner-blue) 75%, white)
+  );
 }
 
 /*
@@ -178,11 +210,31 @@
   }
 
   body {
-    background-color: var(--bg);
+    background-color: var(--wash-bottom);
+    background-image: var(--wash);
+    background-attachment: fixed;
     color: var(--text);
     font-family: var(--font-sans), system-ui, sans-serif;
     font-size: 1.0625rem;
     line-height: 1.6;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.14;
+    mix-blend-mode: multiply;
+    background-image: url("/images/grain.png");
+    background-size: 160px 160px;
+  }
+
+  body > main,
+  body > footer {
+    position: relative;
+    z-index: 1;
   }
 
   ::selection {
@@ -245,8 +297,9 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--runner-blue);
     outline-offset: 3px;
+    box-shadow: 0 0 0 1px var(--runner-pink);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -370,12 +423,14 @@
     text-decoration: none;
     color: inherit;
     background-image: linear-gradient(
-      color-mix(in srgb, var(--accent) 60%, transparent),
-      color-mix(in srgb, var(--accent) 60%, transparent)
+      90deg,
+      var(--runner-pink),
+      var(--runner-violet),
+      var(--runner-blue)
     );
     background-position: left bottom;
     background-repeat: no-repeat;
-    background-size: 100% 0.2em;
+    background-size: 100% 0.12em;
     transition: background-size 200ms ease-out;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
@@ -384,23 +439,29 @@
   .link-highlight:hover,
   .link-highlight:focus-visible,
   .group:hover .link-highlight {
-    background-size: 100% 0.55em;
+    background-size: 100% 0.2em;
   }
 
   .link-highlight-lg {
-    background-size: 100% 0.28em;
+    background-size: 100% 0.12em;
   }
 
   .link-highlight-lg:hover,
   .link-highlight-lg:focus-visible,
   .group:hover .link-highlight-lg {
-    background-size: 100% 0.65em;
+    background-size: 100% 0.2em;
   }
 
   .link-draw {
     position: relative;
     display: inline-block;
     text-decoration: none;
+    transition: transform 200ms ease-out, color 200ms ease-out;
+  }
+
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    transform: translateX(4px);
   }
 
   .link-draw::after {
@@ -410,7 +471,12 @@
     bottom: 0;
     width: 100%;
     height: 1px;
-    background-color: currentColor;
+    background-image: linear-gradient(
+      90deg,
+      var(--runner-pink),
+      var(--runner-violet),
+      var(--runner-blue)
+    );
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 200ms ease-out;
@@ -425,7 +491,7 @@
   .text-mark {
     background-image: linear-gradient(
       transparent 60%,
-      color-mix(in srgb, var(--accent) 40%, transparent) 60%
+      color-mix(in srgb, var(--runner-violet) 45%, transparent) 60%
     );
     background-repeat: no-repeat;
     background-size: 100% 100%;
@@ -468,6 +534,132 @@
 
   .firework-right {
     animation-name: firework-right;
+  }
+
+  .grain {
+    position: relative;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.14;
+    mix-blend-mode: multiply;
+    background-image: url("/images/grain.png");
+    background-size: 160px 160px;
+  }
+
+  .tag-accent {
+    background-image: linear-gradient(
+      90deg,
+      var(--runner-pink),
+      var(--runner-violet),
+      var(--runner-blue)
+    );
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 100% 2px;
+    padding-bottom: 0.15em;
+  }
+
+  .thumb-wash {
+    background-image: var(--runner-grad-a);
+  }
+
+  .runner-footer-band {
+    position: relative;
+    height: clamp(220px, 52vw, 280px);
+    overflow: hidden;
+    background: linear-gradient(
+      180deg,
+      #f6f2f8 0%,
+      var(--wash-top) 32%,
+      var(--wash-bottom) 100%
+    );
+  }
+
+  .runner-footer-band .runner-motion {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 100%;
+  }
+
+  @media (min-width: 48rem) {
+    .runner-footer-band {
+      height: clamp(320px, 30vw, 420px);
+    }
+  }
+
+  .runner-motion {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .runner-motion-fallback,
+  .runner-motion-live {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .runner-motion-live {
+    display: none;
+  }
+
+  .runner-motion-footer .runner-motion-fallback {
+    object-fit: cover;
+    object-position: right bottom;
+    height: clamp(260px, 48vw, 520px);
+    width: clamp(140%, 160vw, 180%);
+    max-width: none;
+    margin-left: -55%;
+  }
+
+  .runner-motion-hero .runner-motion-fallback {
+    object-fit: cover;
+    object-position: left bottom;
+  }
+
+  .runner-motion-accent .runner-motion-fallback {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    .runner-motion-live {
+      display: block;
+      height: clamp(260px, 48vw, 560px);
+    }
+
+    .runner-motion-fallback {
+      display: none;
+    }
+
+    .runner-motion-footer .runner-motion-live {
+      width: 112%;
+      max-width: none;
+      margin-left: -6%;
+      height: 100%;
+    }
+
+    .runner-motion-hero .runner-motion-live,
+    .runner-motion-accent .runner-motion-live {
+      width: 100%;
+      height: 100%;
+      margin-left: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    transform: none;
   }
 }
 

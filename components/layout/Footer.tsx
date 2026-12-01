@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RunnerMotion } from "@/components/art/RunnerMotion";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/content/site";
 
@@ -20,7 +21,7 @@ export function Footer() {
             <div className="mt-6">
               <Button
                 href="/contact"
-                className="bg-[#f2a93b]! text-[#1a1a1a]! hover:bg-[#e09828]! focus-visible:outline-[#f2a93b]!"
+                className="bg-[#f2a93b]! bg-none! text-[#1a1a1a]! hover:bg-[#e09828]! hover:bg-none! focus-visible:outline-[#f2a93b]!"
               >
                 Contact Me
               </Button>
@@ -53,6 +54,9 @@ export function Footer() {
         <p className="mt-6 border-t border-border pt-6 text-center text-sm text-text-muted">
           © 2026 {site.name}
         </p>
+      </div>
+      <div className="runner-footer-band grain">
+        <RunnerMotion variant="footer" />
       </div>
     </footer>
   );

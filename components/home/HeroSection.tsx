@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { RunnerMotion } from "@/components/art/RunnerMotion";
 import { STrackOval } from "@/components/home/STrackOval";
 import { Button } from "@/components/ui/Button";
 import { site as siteDefaults } from "@/content/site";
@@ -17,7 +18,13 @@ export function HeroSection({
       id="hero"
       className="relative isolate overflow-x-clip pb-16 pt-16 sm:pb-20 sm:pt-16"
     >
-      <div className="@container relative mx-auto w-full max-w-[var(--page-max)] px-[var(--page-gutter)]">
+      <div
+        className="pointer-events-none absolute -left-8 bottom-0 z-0 h-52 w-[min(78vw,28rem)] overflow-hidden sm:-left-12 sm:h-72 sm:w-[min(46vw,34rem)]"
+        aria-hidden
+      >
+        <RunnerMotion variant="hero" />
+      </div>
+      <div className="@container relative z-10 mx-auto w-full max-w-[var(--page-max)] px-[var(--page-gutter)]">
         <div className="relative w-full max-w-full text-hero [--hero-gap:clamp(1.25rem,2.4cqi,2rem)] [--hero-photo:min(28cqi,16rem)] @min-[40rem]:mx-auto @min-[40rem]:w-fit">
           <h1 className="hero-name max-w-full text-plum">
             <span className="relative block overflow-visible whitespace-nowrap">

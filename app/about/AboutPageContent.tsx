@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { RunnerMotion } from "@/components/art/RunnerMotion";
 import { STrackOval } from "@/components/home/STrackOval";
 import { CORNER_SQUIGGLE, SQUIGGLE_LOOP } from "@/lib/track-geometry";
 import { Button } from "@/components/ui/Button";
@@ -145,7 +146,10 @@ export function AboutPageContent() {
     <>
       <HeroTitle>About Me</HeroTitle>
 
-      <div className="pb-16 pt-14 sm:pb-24">
+      <div className="relative pb-16 pt-14 sm:pb-24">
+        <div className="pointer-events-none absolute right-[var(--page-gutter)] top-0 h-32 w-[clamp(7rem,16vw,12rem)]">
+          <RunnerMotion variant="accent" />
+        </div>
         <div className="mx-auto w-full max-w-[var(--page-max)] px-[var(--page-gutter)]">
           <FadeIn className="mx-auto w-full max-w-4xl text-left">
             <div className="flex flex-col gap-16 sm:gap-20">

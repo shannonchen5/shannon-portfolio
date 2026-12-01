@@ -17,9 +17,9 @@ type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const variants = {
   primary:
-    "bg-accent text-text-on-accent hover:bg-accent-hover shadow-[var(--shadow-warm)]",
+    "bg-[image:var(--runner-accent)] text-[#1a1a1a] shadow-[var(--shadow-warm)] hover:brightness-[1.04]",
   secondary:
-    "bg-surface text-text border border-border hover:border-plum hover:text-plum",
+    "border border-transparent bg-surface text-text [background:linear-gradient(var(--surface),var(--surface))_padding-box,linear-gradient(100deg,var(--runner-pink),var(--runner-violet),var(--runner-blue))_border-box] hover:text-plum",
   ghost: "bg-transparent text-text hover:text-plum",
 };
 
@@ -31,7 +31,7 @@ export function Button(props: ButtonProps) {
     showArrow = variant === "primary",
   } = props;
   const classes = cn(
-    "inline-flex max-w-full items-center justify-center gap-3 rounded-full px-5 py-3 text-sm font-semibold transition-[transform,background-color,border-color,color] duration-[120ms] ease-out hover:translate-x-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent motion-reduce:transform-none sm:px-6",
+    "inline-flex max-w-full items-center justify-center gap-3 rounded-full px-5 py-3 text-sm font-semibold transition-[transform,filter,background-color,border-color,color] duration-200 ease-out hover:translate-x-[6px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--runner-blue)] motion-reduce:transform-none sm:px-6",
     variants[variant],
     className,
   );

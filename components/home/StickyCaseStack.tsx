@@ -139,7 +139,7 @@ export function StickyCaseStack({ studies, title }: StickyCaseStackProps) {
                 <h2 className="text-h1">
                   <Link
                     href={`/work/${study.slug}`}
-                    className="link-highlight link-highlight-lg text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    className="link-highlight link-highlight-lg text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--runner-blue)]"
                   >
                     {study.title}
                   </Link>
@@ -159,7 +159,7 @@ export function StickyCaseStack({ studies, title }: StickyCaseStackProps) {
                 />
                 <Link
                   href={`/work/${study.slug}`}
-                  className="relative block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                  className="relative block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--runner-blue)]"
                   tabIndex={-1}
                   aria-hidden
                 >

@@ -28,11 +28,13 @@ export function WorkCard({ study, index = 0, layout = "default" }: WorkCardProps
       className="group relative grid items-center gap-8 border-b border-border py-10 last:border-b-0 md:grid-cols-[1.15fr_0.85fr] md:gap-12 md:py-14"
     >
       <div>
-        <p className="text-eyebrow text-plum">{study.category}</p>
+        <p className="text-eyebrow text-plum">
+          <span className="tag-accent">{study.category}</span>
+        </p>
         <h3 className="mt-4 text-h2">
           <Link
             href={`/work/${study.slug}`}
-            className="link-highlight link-highlight-lg text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            className="link-highlight link-highlight-lg text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--runner-blue)]"
           >
             {study.title}
           </Link>
@@ -61,7 +63,7 @@ export function WorkCard({ study, index = 0, layout = "default" }: WorkCardProps
 
       <Link
         href={`/work/${study.slug}`}
-        className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--runner-blue)]"
         tabIndex={-1}
         aria-hidden
       >
