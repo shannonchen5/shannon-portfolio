@@ -1255,29 +1255,12 @@
 }
 }
 
-/* Unlayered so it beats Tailwind's solid plum color. Brand pages keep their heading color. */
+/* Solid charcoal titles, including on brand pages. */
 .text-plum,
 .hover\:text-plum:hover,
 .hover\:text-plum:focus-visible,
-.runner-card-title,
-html:not([data-brand]) .site-footer-link:hover,
-html:not([data-brand]) .site-footer-link:focus-visible {
-  background-image: url("/images/runner-grain.svg?v=3");
-  background-size: 100vw auto;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  background-position: left top;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-plum .hl,
-.runner-card-title .hl {
-  background-image: none;
-  background-clip: border-box;
-  -webkit-background-clip: border-box;
-  color: var(--text);
+.runner-card-title {
+  background: none;
+  color: #1a1a1a;
   -webkit-text-fill-color: currentColor;
 }
