@@ -407,12 +407,6 @@
     isolation: isolate;
   }
 
-  /* White baked into mockups blends into the page so the frame disappears. */
-  .media-frame :is(img, video),
-  .media-round :is(img, video) {
-    mix-blend-mode: darken;
-  }
-
   .media-square {
     border-radius: 0;
     clip-path: none;

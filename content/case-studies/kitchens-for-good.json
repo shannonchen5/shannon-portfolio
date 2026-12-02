@@ -17,7 +17,7 @@
   },
   "heroVideo": {
     "mp4": "/media/kitchens-for-good/hero-5.mp4",
-    "poster": "/media/kitchens-for-good/hero-5-poster.jpg",
+    "poster": "/media/kitchens-for-good/hero-5-poster.png",
     "alt": "Screen recording of the redesigned Kitchens for Good website",
     "aspectRatio": "1300 / 800"
   },
@@ -54,7 +54,7 @@
           "media": {
             "kind": "video",
             "mp4": "/media/kitchens-for-good/overview.mp4",
-            "poster": "/media/kitchens-for-good/overview-poster.jpg",
+            "poster": "/media/kitchens-for-good/overview-poster.png",
             "alt": "Screen recording of the Kitchens for Good site, with the heading Be Part of Our Crew",
             "aspectRatio": "1300 / 800"
           }
@@ -100,7 +100,7 @@
           "media": {
             "kind": "video",
             "mp4": "/media/kitchens-for-good/discovery-2.mp4",
-            "poster": "/media/kitchens-for-good/discovery-2-poster.jpg",
+            "poster": "/media/kitchens-for-good/discovery-2-poster.png",
             "alt": "Screen recording from Kitchens for Good discovery research",
             "aspectRatio": "1300 / 800"
           }
@@ -174,7 +174,7 @@
           "media": {
             "kind": "video",
             "mp4": "/media/kitchens-for-good/impact-4.mp4",
-            "poster": "/media/kitchens-for-good/impact-4-poster.jpg",
+            "poster": "/media/kitchens-for-good/impact-4-poster.png",
             "alt": "Screen recording of the launched Kitchens for Good website",
             "aspectRatio": "1300 / 800",
             "framed": false
@@ -193,7 +193,7 @@
           "media": {
             "kind": "video",
             "mp4": "/media/kitchens-for-good/KFG%20Reflection.mp4",
-            "poster": "/media/kitchens-for-good/reflection-poster.jpg",
+            "poster": "/media/kitchens-for-good/reflection-poster.png",
             "alt": "Screen recording of the Kitchens for Good site, showing two chefs in a kitchen under the heading Businesses That Power Our Mission",
             "aspectRatio": "1300 / 800"
           }
