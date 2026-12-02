@@ -1159,32 +1159,42 @@
 
 .btn--primary,
 .btn--secondary {
+  background:
+    var(--btn-wash, none),
+    linear-gradient(180deg, rgba(255, 255, 255, var(--btn-frost-top)), rgba(255, 255, 255, var(--btn-frost-bottom)));
+}
+
+.btn--primary {
+  --btn-frost-top: 0.55;
+  --btn-frost-bottom: 0.26;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.4),
-    0 10px 24px -12px rgba(176, 106, 224, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 24px -12px rgba(11, 11, 11, 0.28),
     0 1px 2px rgba(11, 11, 11, 0.06);
 }
 
-/* Same lavender-to-pink family. The angle and stops shift so neighbors don't match. */
-.btn-glow-0 {
-  background: linear-gradient(100deg, #f0d1fc 0%, #e6baf8 46%, #ffb3e0 100%);
+.btn--secondary {
+  --btn-frost-top: 0.38;
+  --btn-frost-bottom: 0.14;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 20px -14px rgba(11, 11, 11, 0.22),
+    0 1px 2px rgba(11, 11, 11, 0.05);
 }
 
+/* A light wash on the same frost as the hero. Two of the five stay clear glass. */
 .btn-glow-1 {
-  background: linear-gradient(84deg, #e5c6fb 0%, #f2c2f0 50%, #ffc2d8 100%);
+  --btn-wash: linear-gradient(100deg, rgba(224, 190, 250, 0.34), rgba(255, 186, 216, 0.16));
 }
 
 .btn-glow-2 {
-  background: linear-gradient(112deg, #f6d2ee 0%, #e8befa 42%, #ffb6e8 100%);
-}
-
-.btn-glow-3 {
-  background: linear-gradient(94deg, #ddd0fc 0%, #efc4f6 54%, #ffc6de 100%);
+  --btn-wash: linear-gradient(112deg, rgba(255, 196, 224, 0.28), rgba(214, 186, 248, 0.12));
 }
 
 .btn-glow-4 {
-  background: linear-gradient(118deg, #f4c6f6 0%, #f6ceee 40%, #ffb0d6 100%);
+  --btn-wash: linear-gradient(86deg, rgba(210, 188, 250, 0.22), rgba(255, 176, 210, 0.2));
 }
 
 /* Hero only. Clear frost, so the runner behind the pill shows through. */
