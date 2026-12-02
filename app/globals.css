@@ -1233,9 +1233,9 @@
 }
 
 .site-nav-sheet {
-  background: rgba(255, 253, 250, 0.86);
-  -webkit-backdrop-filter: blur(28px) saturate(1.6);
-  backdrop-filter: blur(28px) saturate(1.6);
+  background-color: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(32px) saturate(1.8);
+  backdrop-filter: blur(32px) saturate(1.8);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -1257,13 +1257,11 @@
 }
 }
 
-/* The glass bar is too thin to read on a phone, so the small-screen nav uses the page color. */
-@media (max-width: 47.99rem) {
-  .site-nav,
-  .site-nav.is-scrolled,
-  .site-nav-sheet {
-    background-color: var(--bg);
-  }
+/* Same glass as the desktop bar, outside the nav so the blur covers the page. */
+.site-nav-sheet {
+  background-color: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(32px) saturate(1.8);
+  backdrop-filter: blur(32px) saturate(1.8);
 }
 
 /* Solid charcoal titles, including on brand pages. */
