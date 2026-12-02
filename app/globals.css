@@ -766,36 +766,46 @@
     transform-box: view-box;
   }
 
-  .runner-card .runner-layer,
-  .site-footer .runner-layer,
-  .runner-motion-hero .runner-layer {
+  .runner-motion .runner-layer {
     transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
-  .runner-motion-hero .runner-layer-streak {
+  .runner-motion-hero .runner-layer-streak,
+  .runner-motion-footer .runner-layer-streak,
+  .runner-motion-accent .runner-layer-streak {
     opacity: 0.5;
     transform: translate(-25%, 1%);
   }
 
-  .runner-motion-hero .runner-layer-mid {
+  .runner-motion-hero .runner-layer-mid,
+  .runner-motion-footer .runner-layer-mid,
+  .runner-motion-accent .runner-layer-mid {
     opacity: 0.55;
     transform: translate(-7.5%, 0.5%);
   }
 
-  .runner-motion-hero .runner-layer-core {
+  .runner-motion-hero .runner-layer-core,
+  .runner-motion-footer .runner-layer-core,
+  .runner-motion-accent .runner-layer-core {
     opacity: 0.65;
     transform: translate(0, 0);
   }
 
-  #hero:hover .runner-motion-hero .runner-layer-streak {
+  .runner-motion-hero.is-hover .runner-layer-streak,
+  .runner-motion-footer.is-hover .runner-layer-streak,
+  .runner-motion-accent.is-hover .runner-layer-streak {
     transform: translate(-6%, 0);
   }
 
-  #hero:hover .runner-motion-hero .runner-layer-mid {
+  .runner-motion-hero.is-hover .runner-layer-mid,
+  .runner-motion-footer.is-hover .runner-layer-mid,
+  .runner-motion-accent.is-hover .runner-layer-mid {
     transform: translate(-2%, 0);
   }
 
-  #hero:hover .runner-motion-hero .runner-layer-core {
+  .runner-motion-hero.is-hover .runner-layer-core,
+  .runner-motion-footer.is-hover .runner-layer-core,
+  .runner-motion-accent.is-hover .runner-layer-core {
     transform: translate(1%, 0);
   }
 
@@ -817,24 +827,15 @@
     transform: translate(0, 0);
   }
 
-  .runner-card:hover .runner-layer-streak,
-  .runner-card:focus-visible .runner-layer-streak,
-  .site-footer:hover .runner-layer-streak,
-  .site-footer:focus-within .runner-layer-streak {
+  .runner-motion-card.is-hover .runner-layer-streak {
     transform: translateX(-60px);
   }
 
-  .runner-card:hover .runner-layer-mid,
-  .runner-card:focus-visible .runner-layer-mid,
-  .site-footer:hover .runner-layer-mid,
-  .site-footer:focus-within .runner-layer-mid {
+  .runner-motion-card.is-hover .runner-layer-mid {
     transform: translateX(-26px);
   }
 
-  .runner-card:hover .runner-layer-core,
-  .runner-card:focus-visible .runner-layer-core,
-  .site-footer:hover .runner-layer-core,
-  .site-footer:focus-within .runner-layer-core {
+  .runner-motion-card.is-hover .runner-layer-core {
     transform: translateX(10px);
   }
 
@@ -1043,9 +1044,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .runner-card .runner-layer,
-  .site-footer .runner-layer,
-  .runner-motion-hero .runner-layer {
+  .runner-motion .runner-layer {
     transition: none;
   }
 }

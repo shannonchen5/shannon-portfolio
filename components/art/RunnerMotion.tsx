@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/cn";
 
 type RunnerVariant = "hero" | "footer" | "accent" | "card";
@@ -54,8 +57,44 @@ const layouts: Record<
 };
 
 /**
+ * True while the pointer is inside the runner image, from any side.
+ * The artwork itself does not take hits, so text on top of it still works.
+ */
+function useRunnerImageHover() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (reduce.matches || !fine.matches) return;
+
+    const place = (x: number, y: number) => {
+      const box = el.getBoundingClientRect();
+      const on = x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+      el.classList.toggle("is-hover", on);
+    };
+    const onMove = (event: PointerEvent) => place(event.clientX, event.clientY);
+    const onLeaveWindow = (event: PointerEvent) => {
+      if (event.relatedTarget == null) el.classList.remove("is-hover");
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerout", onLeaveWindow);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerout", onLeaveWindow);
+      el.classList.remove("is-hover");
+    };
+  }, []);
+
+  return ref;
+}
+
+/**
  * Grainy watercolor runners. Filters live once in RunnerDefs and are not animated.
- * The card variant’s rest position is CSS, so hover can move the layers.
+ * Rest position is CSS, so hover can move the layers.
  * Mobile and reduced-motion use the pre-rendered still, except the card.
  */
 export function RunnerMotion({
@@ -66,9 +105,12 @@ export function RunnerMotion({
   flip = false,
   className,
 }: RunnerMotionProps) {
+  const hoverRef = useRunnerImageHover();
+
   if (variant === "card") {
     return (
       <div
+        ref={hoverRef}
         className={cn("runner-motion runner-motion-card", className)}
         style={{ opacity }}
         aria-hidden
@@ -106,10 +148,10 @@ export function RunnerMotion({
   }
 
   const layout = layouts[variant];
-  const trail = flip ? 1 : -1;
 
   return (
     <div
+      ref={hoverRef}
       className={cn("runner-motion", `runner-motion-${variant}`, className)}
       style={{ opacity }}
       aria-hidden
@@ -130,14 +172,9 @@ export function RunnerMotion({
         {layout.runners.map((runner) => {
           const placement = `translate(${runner.x} ${runner.y}) rotate(${runner.rot + rotate}) scale(${runner.scale * scale}) translate(-367 -367)${flip ? " scale(-1 1) translate(-736 0)" : ""}`;
           const fill = `url(#runner-grad-${runner.grad})`;
-          const hoverLayers = variant === "hero";
           return (
             <g key={`${runner.x}-${runner.y}`} opacity={runner.opacity}>
-              <g
-                className={hoverLayers ? "runner-layer runner-layer-streak" : undefined}
-                transform={hoverLayers ? undefined : `translate(${trail * 300} 0)`}
-                opacity={hoverLayers ? undefined : 0.5}
-              >
+              <g className="runner-layer runner-layer-streak">
                 <use
                   href="#runner-silhouette"
                   fill={fill}
@@ -145,11 +182,7 @@ export function RunnerMotion({
                   transform={placement}
                 />
               </g>
-              <g
-                className={hoverLayers ? "runner-layer runner-layer-mid" : undefined}
-                transform={hoverLayers ? undefined : `translate(${trail * 90} 0)`}
-                opacity={hoverLayers ? undefined : 0.55}
-              >
+              <g className="runner-layer runner-layer-mid">
                 <use
                   href="#runner-silhouette"
                   fill={fill}
@@ -157,12 +190,11 @@ export function RunnerMotion({
                   transform={placement}
                 />
               </g>
-              <g className={hoverLayers ? "runner-layer runner-layer-core" : undefined}>
+              <g className="runner-layer runner-layer-core">
                 <use
                   href="#runner-silhouette"
                   fill={fill}
                   filter="url(#runner-core)"
-                  opacity={hoverLayers ? undefined : 0.65}
                   transform={placement}
                 />
               </g>

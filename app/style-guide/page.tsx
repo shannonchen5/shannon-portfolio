@@ -297,9 +297,9 @@ export default function StyleGuidePage() {
         <div className="mt-8 max-w-2xl text-body text-text">
           <p>Hover and focus, from docs/runner-card-hover.md:</p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
-            <li>Layers move transform over .9s, cubic-bezier(.2, .7, .2, 1).</li>
+            <li>Layers move transform over .9s, cubic-bezier(.2, .7, .2, 1), while the pointer is inside the runner image. Any side counts. Leaving the image returns the rest pose.</li>
             <li>Rest: streak translate(-250px, 10px), mid translate(-75px, 4px), core translate(0, 0).</li>
-            <li>Hover: streak translateX(-60px), mid translateX(-26px), core translateX(10px).</li>
+            <li>Over the image: streak translateX(-60px), mid translateX(-26px), core translateX(10px).</li>
             <li>The secondary button lifts, its highlight slides, and the arrow nudges 5px.</li>
             <li>Reduced motion removes the transitions.</li>
           </ul>
