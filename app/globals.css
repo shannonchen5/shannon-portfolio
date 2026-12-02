@@ -744,11 +744,6 @@
     transform: translateY(-1px) scale(1.035);
   }
 
-  .runner-card:hover .btn::before,
-  .runner-card:focus-visible .btn::before {
-    transform: translateX(16%);
-  }
-
   .runner-card:hover .btn .arrow,
   .runner-card:focus-visible .btn .arrow {
     transform: translateX(5px);
@@ -1071,7 +1066,7 @@
 .btn {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: visible;
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -1088,8 +1083,7 @@
   color: var(--ink);
   text-decoration: none;
   cursor: pointer;
-  -webkit-backdrop-filter: blur(22px) saturate(1.8);
-  backdrop-filter: blur(22px) saturate(1.8);
+  background: transparent;
   transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
 }
 
@@ -1098,40 +1092,26 @@
   z-index: 1;
 }
 
+/* Same fill as the cool title highlight (.hl--cool): violet to blue, through the brush grain. */
 .btn::before {
-  content: "";
-  position: absolute;
-  inset: -30% -25%;
-  z-index: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(60% 90% at 28% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 62%);
-  opacity: 0.75;
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.btn::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
   border-radius: inherit;
-  padding: 1px;
   pointer-events: none;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.55));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  background: linear-gradient(90deg, var(--runner-violet), var(--runner-blue));
+  filter: url("#brush");
+  opacity: 0.6;
+}
+
+.btn::after {
+  content: none;
 }
 
 .btn:hover,
 .btn.is-hover {
   transform: translateY(-1px) scale(1.035);
-}
-
-.btn:hover::before,
-.btn.is-hover::before {
-  transform: translateX(16%);
 }
 
 .btn:active,
@@ -1157,22 +1137,10 @@
   transform: translateX(5px);
 }
 
-.btn--primary {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
-    0 10px 24px -12px rgba(11, 11, 11, 0.28),
-    0 1px 2px rgba(11, 11, 11, 0.06);
-}
-
+.btn--primary,
 .btn--secondary {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.22));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.28),
-    0 8px 20px -14px rgba(11, 11, 11, 0.22),
-    0 1px 2px rgba(11, 11, 11, 0.05);
+  background: transparent;
+  box-shadow: 0 10px 24px -14px rgba(70, 88, 214, 0.45);
 }
 
 .btn:disabled,
@@ -1239,8 +1207,6 @@
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .btn--primary,
-  .btn--secondary,
   .site-nav,
   .site-nav-menu,
   .site-nav-sheet {

@@ -185,13 +185,12 @@ export default function StyleGuidePage() {
         <div className="mt-8 max-w-2xl text-body text-text">
           <p>Layers, back to front:</p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
-            <li>Clear frost. Primary is a little more opaque than secondary. No grain fill.</li>
-            <li>Backdrop blur 22px, saturate 1.8. The blur is not animated.</li>
-            <li>Specular highlight, a white sheen along the top that slides on hover.</li>
-            <li>1px light rim. A soft neutral shadow sits under the pill.</li>
+            <li>The same violet-to-blue grain as the cool title highlight, through the brush filter, at 60% opacity.</li>
+            <li>Ink labels stay on top of the fill. Primary and secondary use the same fill.</li>
+            <li>A soft violet shadow sits under the pill.</li>
           </ul>
           <p className="mt-4">
-            Hover moves transform only: the button lifts 1px and scales to 1.035 with cubic-bezier(.34, 1.56, .64, 1). The highlight slides 16%. The arrow nudges 5px. Press scales to .97. Focus is a 2px ink outline, 4px outside the pill. Height is 58px, and the tap target stays at least 44px.
+            Hover moves transform only: the button lifts 1px and scales to 1.035 with cubic-bezier(.34, 1.56, .64, 1). The arrow nudges 5px. Press scales to .97. Focus is a 2px ink outline, 4px outside the pill. Height is 58px, and the tap target stays at least 44px.
           </p>
           <p className="mt-4">
             One primary per view, for the main action. Every other action is secondary. Pair two buttons with an 18px gap and let them wrap. A case-study card that is already one link uses a non-interactive secondary button, and the card’s hover drives it.
@@ -201,7 +200,7 @@ export default function StyleGuidePage() {
           <div className="rounded-[var(--radius-media)] border border-border p-4">
             <p className="text-eyebrow text-text">Do</p>
             <p className="mt-3 text-body text-text">
-              Place buttons on content, washes, or the runner artwork so the frost has something to blur.
+              Place buttons on the page color so the grain holes read the same way as the title highlight.
             </p>
           </div>
           <div className="rounded-[var(--radius-media)] border border-border p-4">
@@ -209,7 +208,7 @@ export default function StyleGuidePage() {
             <ul className="mt-3 list-disc space-y-2 pl-5 text-body text-text">
               <li>Don’t put them on a flat solid color.</li>
               <li>Don’t stack more than two buttons in a row.</li>
-              <li>Don’t add drop shadows beyond the glass shadows.</li>
+              <li>Don’t add a second fill color. Both variants stay the cool highlight.</li>
             </ul>
           </div>
         </div>
@@ -300,7 +299,7 @@ export default function StyleGuidePage() {
             <li>Layers move transform over .9s, cubic-bezier(.2, .7, .2, 1).</li>
             <li>Rest: streak translate(-250px, 10px), mid translate(-75px, 4px), core translate(0, 0).</li>
             <li>Hover: streak translateX(-60px), mid translateX(-26px), core translateX(10px).</li>
-            <li>The secondary button lifts, its highlight slides, and the arrow nudges 5px.</li>
+            <li>The secondary button lifts and the arrow nudges 5px.</li>
             <li>Reduced motion removes the transitions.</li>
           </ul>
         </div>
