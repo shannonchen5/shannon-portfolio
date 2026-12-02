@@ -185,8 +185,8 @@ export default function StyleGuidePage() {
         <div className="mt-8 max-w-2xl text-body text-text">
           <p>Layers, back to front:</p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
-            <li>Grainy radial gradients under the pill, in different sizes. Violet, pink, blue, and orange, through the same brush as the title highlights.</li>
-            <li>Clear frost. Primary is a little more opaque than secondary. Backdrop blur 22px, saturate 1.8, mushes the color underneath. The blur is not animated.</li>
+            <li>Lavender-to-pink glow inside the glass. Primary and secondary use the same fill.</li>
+            <li>Backdrop blur 22px, saturate 1.8. The blur is not animated.</li>
             <li>Specular highlight, a white sheen along the top that slides on hover.</li>
             <li>1px light rim. A soft neutral shadow sits under the pill.</li>
           </ul>
@@ -201,7 +201,7 @@ export default function StyleGuidePage() {
           <div className="rounded-[var(--radius-media)] border border-border p-4">
             <p className="text-eyebrow text-text">Do</p>
             <p className="mt-3 text-body text-text">
-              Let the grainy color sit under the glass so the blur has something to mush.
+              Keep the lavender-to-pink glow inside the glass, with the white sheen and rim on top.
             </p>
           </div>
           <div className="rounded-[var(--radius-media)] border border-border p-4">
@@ -209,7 +209,7 @@ export default function StyleGuidePage() {
             <ul className="mt-3 list-disc space-y-2 pl-5 text-body text-text">
               <li>Don’t put them on a flat solid color.</li>
               <li>Don’t stack more than two buttons in a row.</li>
-              <li>Don’t fill the pill with the gradient. The color stays under the glass.</li>
+              <li>Don’t put a second color behind the pill. The glow stays in the glass.</li>
             </ul>
           </div>
         </div>
