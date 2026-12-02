@@ -53,12 +53,12 @@ export function CaseStudyView({ study, next }: CaseStudyViewProps) {
             </dl>
           </div>
           <div className="flex w-full min-w-0 flex-col items-center">
-            <div className="w-full">
+            <div className="relative w-full">
               <HeroMedia study={study} />
+              {study.slug === "helping-hands" ? <LoadNote /> : null}
             </div>
             {study.liveUrl ? (
               <div className="relative mt-6 flex w-full max-w-full flex-col items-center sm:w-fit sm:items-start">
-                {study.slug === "helping-hands" ? <LoadNote /> : null}
                 <Button href={study.liveUrl} external icon="arrow">
                   {study.liveLabel ?? "See the live website"}
                 </Button>
@@ -143,11 +143,7 @@ function LoadNote() {
       alt="takes a minute to load"
       width={330}
       height={134}
-      className="pointer-events-none mb-3 h-auto w-[min(12rem,100%)] max-w-full sm:absolute sm:mb-0 sm:w-48 sm:max-w-none"
-      style={{
-        top: "0",
-        right: "calc(100% - 12rem * 10 / 330 + 0.35rem)",
-      }}
+      className="load-note"
     />
   );
 }

@@ -1264,6 +1264,30 @@
   backdrop-filter: blur(32px) saturate(1.8);
 }
 
+/* Helping Hands. The arrow tip is the rightmost ink in the note (320, 89
+   of 330×134). On the two-column hero that tip sits on the laptop’s left
+   bezel (x=135, low on the screen at y=620 of the 1300×800 poster). Narrower
+   layouts have no room beside the mockup, so the same tip stays on the
+   laptop instead of sliding off the page. */
+.load-note {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  height: auto;
+  width: 10.5rem;
+  max-width: none;
+  left: max(0.25rem, calc(135 / 1300 * 100% - 10.5rem * 320 / 330));
+  top: calc(700 / 800 * 100% - 10.5rem * 89 / 330);
+}
+
+@media (min-width: 64rem) {
+  .load-note {
+    width: 12rem;
+    left: calc(135 / 1300 * 100% - 12rem * 320 / 330);
+    top: calc(620 / 800 * 100% - 12rem * 89 / 330);
+  }
+}
+
 /* Solid charcoal titles, including on brand pages. */
 .text-plum,
 .hover\:text-plum:hover,

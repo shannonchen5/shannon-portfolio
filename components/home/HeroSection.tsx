@@ -32,8 +32,8 @@ export function HeroSection({
                   height={139}
                   aria-hidden
                   draggable={false}
-                  className="pointer-events-none absolute left-[-0.16em] z-10 h-auto w-[1.35em] max-w-none"
-                  style={{ bottom: "calc(1.02em + 8px)" }}
+                  className="pointer-events-none absolute left-[-0.2em] z-10 h-auto w-[1.9em] max-w-none"
+                  style={{ bottom: "calc(0.93em + 8px)" }}
                 />
               </span>
               <span className="text-plum">non Chen</span>
