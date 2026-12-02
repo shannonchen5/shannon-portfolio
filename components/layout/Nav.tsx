@@ -33,8 +33,8 @@ export function Nav() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b border-white/15 bg-[var(--nav)] text-white transition-[background-color,border-color] duration-300",
-        scrolled && "shadow-[0_4px_24px_rgba(123,74,104,0.28)]",
+        "site-nav sticky top-0 z-50 text-[var(--ink)] backdrop-blur-[32px] backdrop-saturate-[1.8]",
+        scrolled ? "is-scrolled bg-white/42" : "bg-white/30",
       )}
     >
       <nav
@@ -43,7 +43,7 @@ export function Nav() {
       >
         <Link
           href="/"
-          className="link-draw text-sm font-semibold tracking-tight text-white"
+          className="link-draw text-sm font-semibold tracking-tight text-[var(--ink)]"
         >
           {pathname === "/" ? site.name : "Home"}
         </Link>
@@ -56,8 +56,8 @@ export function Nav() {
                 <Link
                   href={item.href}
                   className={cn(
-                    "link-draw text-sm font-medium text-white/80 hover:text-white",
-                    active && "text-white",
+                    "link-draw text-sm font-medium text-[color-mix(in_srgb,var(--ink)_62%,transparent)] hover:text-[var(--ink)]",
+                    active && "text-[var(--ink)]",
                   )}
                   aria-current={active ? "page" : undefined}
                 >

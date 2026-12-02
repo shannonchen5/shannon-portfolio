@@ -20,7 +20,7 @@ Deploy on Vercel by importing this repo.
 
 ## Design tokens
 
-Colors, type, radii, and shadows live in `app/globals.css` as CSS variables and Tailwind `@theme` tokens. Change them once to restyle the site.
+Colors, type, radii, and shadows live in `app/globals.css` as CSS variables and Tailwind `@theme` tokens. Change them once to restyle the site. The runner palette, grain, and `RunnerMotion` variants are documented at `/style-guide`.
 
 ## How to add a new case study
 

@@ -18,7 +18,7 @@
   },
   "heroVideo": {
     "mp4": "/media/autumn-moon-festival/hero.mp4",
-    "poster": "/media/autumn-moon-festival/hero-poster.jpg",
+    "poster": "/media/autumn-moon-festival/hero-poster.png",
     "alt": "Laptop showing the 2025 San Diego Autumn Moon Festival homepage, with lanterns and visitor and vendor buttons",
     "aspectRatio": "1300 / 800"
   },
@@ -54,7 +54,7 @@
         {
           "type": "video",
           "mp4": "/media/autumn-moon-festival/overview.mp4",
-          "poster": "/media/autumn-moon-festival/overview-poster.jpg",
+          "poster": "/media/autumn-moon-festival/overview-poster.png",
           "alt": "Laptop showing red paper lanterns glowing against a dark night sky",
           "aspectRatio": "1300 / 800"
         }
@@ -71,7 +71,7 @@
         {
           "type": "video",
           "mp4": "/media/autumn-moon-festival/problem.mp4",
-          "poster": "/media/autumn-moon-festival/problem-poster.jpg",
+          "poster": "/media/autumn-moon-festival/problem-poster.png",
           "alt": "Laptop showing a map of Asia on the Autumn Moon Festival site, with the prompt to click a highlighted region",
           "aspectRatio": "1300 / 800"
         }
@@ -105,7 +105,7 @@
         {
           "type": "video",
           "mp4": "/media/autumn-moon-festival/discovery.mp4",
-          "poster": "/media/autumn-moon-festival/discovery-poster.jpg",
+          "poster": "/media/autumn-moon-festival/discovery-poster.png",
           "alt": "Laptop showing the Autumn Moon Festival survey spreadsheet, with responses about cultural background, familiarity, and how people celebrate",
           "aspectRatio": "1300 / 800"
         }
@@ -142,7 +142,7 @@
         {
           "type": "video",
           "mp4": "/media/autumn-moon-festival/decisions.mp4",
-          "poster": "/media/autumn-moon-festival/decisions-poster.jpg",
+          "poster": "/media/autumn-moon-festival/decisions-poster.png",
           "alt": "Laptop showing the History of San Diego AMF page, with background copy beside a lion dance photo",
           "aspectRatio": "1300 / 800"
         }
@@ -159,7 +159,7 @@
         {
           "type": "video",
           "mp4": "/media/autumn-moon-festival/delivery.mp4",
-          "poster": "/media/autumn-moon-festival/delivery-poster.jpg",
+          "poster": "/media/autumn-moon-festival/delivery-poster.png",
           "alt": "Laptop showing the finished Autumn Moon Festival homepage, with lanterns and visitor and vendor info buttons",
           "aspectRatio": "1300 / 800"
         }

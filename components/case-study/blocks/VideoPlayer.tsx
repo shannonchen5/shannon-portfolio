@@ -67,14 +67,20 @@ export function VideoPlayer({
         "media-round relative w-full max-w-full border-0 bg-transparent shadow-none",
         className,
       )}
-      style={{
-        aspectRatio,
-        backgroundImage: poster ? `url("${encodeURI(poster)}")` : undefined,
-        backgroundRepeat: "no-repeat",
-        backgroundPosition: objectPosition ?? "center center",
-        backgroundSize: fit === "cover" ? "cover" : "contain",
-      }}
+      style={{ aspectRatio }}
     >
+      {poster ? (
+        <img
+          src={poster}
+          alt=""
+          className={cn(
+            "pointer-events-none absolute inset-0 h-full w-full",
+            fit === "cover" ? "object-cover object-top" : "object-contain",
+            shown ? "opacity-0" : "opacity-100",
+          )}
+          style={objectPosition ? { objectPosition } : undefined}
+        />
+      ) : null}
       <video
         ref={ref}
         className={cn(
@@ -82,7 +88,20 @@ export function VideoPlayer({
           fit === "cover" ? "object-cover object-top" : "object-contain",
           shown ? "opacity-100" : "opacity-0",
         )}
-        style={objectPosition ? { objectPosition } : undefined}
+        style={{
+          ...(objectPosition ? { objectPosition } : {}),
+          // Clip the playing frame to the poster’s alpha. The poster PNG is
+          // transparent only outside the laptop, so the screen itself is unchanged.
+          WebkitMaskImage: poster ? `url("${poster}")` : undefined,
+          maskImage: poster ? `url("${poster}")` : undefined,
+          WebkitMaskRepeat: "no-repeat",
+          maskRepeat: "no-repeat",
+          WebkitMaskSize: "cover",
+          maskSize: "cover",
+          WebkitMaskPosition: objectPosition ?? "center top",
+          maskPosition: objectPosition ?? "center top",
+          maskMode: "alpha",
+        }}
         muted
         loop
         playsInline

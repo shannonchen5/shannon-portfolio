@@ -16,7 +16,7 @@
   "liveLabel": "Try the 3D prototype",
   "heroVideo": {
     "mp4": "/media/Helping%20Hands/Final%20Helping%20Hands%20Media/Helping%20Hands%20Hero%20%2B%20Impact.mp4",
-    "poster": "/media/Helping%20Hands/Final%20Helping%20Hands%20Media/Helping%20Hands%20Hero%20%2B%20Impact%20poster.jpg",
+    "poster": "/media/Helping%20Hands/Final%20Helping%20Hands%20Media/Helping%20Hands%20Hero%20%2B%20Impact%20poster.png",
     "alt": "Screen recording of the finished Helping Hands 3D prototype",
     "aspectRatio": "1300 / 800"
   },
@@ -175,7 +175,7 @@
           "media": {
             "kind": "video",
             "mp4": "/media/Helping%20Hands/Final%20Helping%20Hands%20Media/Helping%20Hands%20Iteration%20Round%204.mp4",
-            "poster": "/media/Helping%20Hands/Final%20Helping%20Hands%20Media/Helping%20Hands%20Iteration%20Round%204%20poster.jpg",
+            "poster": "/media/Helping%20Hands/Final%20Helping%20Hands%20Media/Helping%20Hands%20Iteration%20Round%204%20poster.png",
             "alt": "Screen recording of building the Helping Hands 3D prototype in Cursor",
             "aspectRatio": "1300 / 800"
           }
@@ -232,7 +232,7 @@
         {
           "type": "video",
           "mp4": "/media/Helping%20Hands/Final%20Helping%20Hands%20Media/Helping%20Hands%20Hero%20%2B%20Impact.mp4",
-          "poster": "/media/Helping%20Hands/Final%20Helping%20Hands%20Media/Helping%20Hands%20Hero%20%2B%20Impact%20poster.jpg",
+          "poster": "/media/Helping%20Hands/Final%20Helping%20Hands%20Media/Helping%20Hands%20Hero%20%2B%20Impact%20poster.png",
           "alt": "Screen recording of the finished Helping Hands 3D prototype",
           "aspectRatio": "1300 / 800"
         }

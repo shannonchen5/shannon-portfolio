@@ -139,7 +139,7 @@ export function STrackOval({
       ref={rootRef}
       className={
         letters
-          ? "relative isolate inline-block align-baseline"
+          ? "relative inline-block align-baseline"
           : "relative block h-full w-full"
       }
     >
@@ -171,7 +171,7 @@ export function STrackOval({
           </span>
         </span>
 
-        {letters ? <span className="relative z-20">S</span> : null}
+        {letters ? <span className="relative z-20 text-plum">S</span> : null}
 
         {runners ? (
           <span className="pointer-events-none z-30" style={frameBox}>
@@ -208,7 +208,7 @@ export function STrackOval({
           </span>
         ) : null}
       </span>
-      {letters ? <span className="relative z-0">h</span> : null}
+      {letters ? <span className="relative z-0 text-plum">h</span> : null}
     </span>
   );
 }

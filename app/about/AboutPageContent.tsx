@@ -145,10 +145,10 @@ export function AboutPageContent() {
     <>
       <HeroTitle>About Me</HeroTitle>
 
-      <div className="pb-16 pt-14 sm:pb-24">
+      <div className="relative pb-16 pt-14 sm:pb-24">
         <div className="mx-auto w-full max-w-[var(--page-max)] px-[var(--page-gutter)]">
           <FadeIn className="mx-auto w-full max-w-4xl text-left">
-            <div className="flex flex-col gap-16 sm:gap-20">
+            <div className="flex flex-col gap-16 sm:gap-6">
               {stories.map((story) => (
                 <article
                   key={story.src}
@@ -177,8 +177,10 @@ export function AboutPageContent() {
               ))}
             </div>
 
-            <div className="mt-14 flex flex-wrap gap-3">
-              <Button href="/contact">Contact Me</Button>
+            <div className="btn-row mt-14">
+              <Button href="/contact" icon="arrow">
+                Contact Me
+              </Button>
               <Button href="/work" variant="secondary">
                 View Case Studies
               </Button>

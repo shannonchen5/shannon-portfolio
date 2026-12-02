@@ -193,7 +193,7 @@ export function ProgressTimeline({ sections, children }: ProgressTimelineProps) 
                       <CheckpointArch active={isActive} passed={isPassed} />
                       <span
                         className={cn(
-                          "hidden max-w-[4.75rem] truncate text-[10px] font-medium tracking-wide md:block",
+                          "hidden max-w-[4.75rem] truncate text-[10px] font-medium md:block",
                           isActive ? "text-text" : "text-text-muted",
                         )}
                       >

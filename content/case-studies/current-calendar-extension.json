@@ -19,7 +19,7 @@
   },
   "heroVideo": {
     "mp4": "/media/current/Current%20Hero.mp4",
-    "poster": "/media/current/hero-poster.jpg",
+    "poster": "/media/current/hero-poster.png",
     "alt": "Screen recording of the Current calendar extension",
     "aspectRatio": "1300 / 800"
   },
@@ -113,7 +113,7 @@
         {
           "type": "video",
           "mp4": "/media/current/Current%20User%20Flows(1).mp4",
-          "poster": "/media/current/user-flows-poster.jpg",
+          "poster": "/media/current/user-flows-poster.png",
           "alt": "Screen recording of the Current task sidebar and goal-tracking flows",
           "aspectRatio": "1300 / 800"
         },
@@ -134,7 +134,7 @@
         {
           "type": "video",
           "mp4": "/media/current/Current%20(Vibecoding).mp4",
-          "poster": "/media/current/vibecoding-poster.jpg",
+          "poster": "/media/current/vibecoding-poster.png",
           "alt": "Screen recording of building the Current extension",
           "aspectRatio": "1300 / 800"
         }

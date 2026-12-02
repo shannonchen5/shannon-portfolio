@@ -1,0 +1,178 @@
+import { cn } from "@/lib/cn";
+
+type RunnerVariant = "hero" | "footer" | "accent" | "card";
+
+type RunnerMotionProps = {
+  variant?: RunnerVariant;
+  /** Multiplies each runner’s base scale. Ignored by the card variant. */
+  scale?: number;
+  /** Extra rotation, in degrees, added to each runner. Ignored by the card variant. */
+  rotate?: number;
+  opacity?: number;
+  /** Mirror the silhouette. Streaks stay behind the direction it faces. */
+  flip?: boolean;
+  className?: string;
+};
+
+type Placement = {
+  x: number;
+  y: number;
+  rot: number;
+  scale: number;
+  opacity: number;
+  grad: "a" | "b";
+};
+
+const layouts: Record<
+  Exclude<RunnerVariant, "card">,
+  { align: string; runners: Placement[] }
+> = {
+  footer: {
+    align: "xMaxYMid slice",
+    runners: [
+      { x: 980, y: 180, rot: -5, scale: 0.7, opacity: 0.5, grad: "b" },
+      { x: 280, y: 520, rot: 4, scale: 0.85, opacity: 0.45, grad: "b" },
+      { x: 700, y: 360, rot: 0, scale: 1.15, opacity: 1, grad: "a" },
+    ],
+  },
+  hero: {
+    align: "xMinYMid slice",
+    runners: [
+      { x: 900, y: 300, rot: -6, scale: 0.5, opacity: 0.42, grad: "b" },
+      { x: 160, y: 420, rot: 5, scale: 0.55, opacity: 0.38, grad: "b" },
+      { x: 500, y: 340, rot: 0, scale: 0.72, opacity: 1, grad: "a" },
+    ],
+  },
+  accent: {
+    align: "xMidYMid meet",
+    runners: [
+      { x: 880, y: 240, rot: -5, scale: 0.7, opacity: 0.5, grad: "b" },
+      { x: 340, y: 560, rot: 4, scale: 0.85, opacity: 0.45, grad: "b" },
+      { x: 620, y: 400, rot: 0, scale: 1.05, opacity: 1, grad: "a" },
+    ],
+  },
+};
+
+/**
+ * Grainy watercolor runners. Filters live once in RunnerDefs and are not animated.
+ * The card variant’s rest position is CSS, so hover can move the layers.
+ * Mobile and reduced-motion use the pre-rendered still, except the card.
+ */
+export function RunnerMotion({
+  variant = "footer",
+  scale = 1,
+  rotate = 0,
+  opacity = 1,
+  flip = false,
+  className,
+}: RunnerMotionProps) {
+  if (variant === "card") {
+    return (
+      <div
+        className={cn("runner-motion runner-motion-card", className)}
+        style={{ opacity }}
+        aria-hidden
+      >
+        <svg
+          className="runner-motion-live"
+          viewBox="0 0 736 736"
+          preserveAspectRatio="xMidYMid meet"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g className="runner-layer runner-layer-streak">
+            <use
+              href="#runner-silhouette"
+              fill="url(#runner-grad-a)"
+              filter="url(#runner-streak)"
+            />
+          </g>
+          <g className="runner-layer runner-layer-mid">
+            <use
+              href="#runner-silhouette"
+              fill="url(#runner-grad-a)"
+              filter="url(#runner-mid)"
+            />
+          </g>
+          <g className="runner-layer runner-layer-core">
+            <use
+              href="#runner-silhouette"
+              fill="url(#runner-grad-a)"
+              filter="url(#runner-core)"
+            />
+          </g>
+        </svg>
+      </div>
+    );
+  }
+
+  const layout = layouts[variant];
+  const trail = flip ? 1 : -1;
+
+  return (
+    <div
+      className={cn("runner-motion", `runner-motion-${variant}`, className)}
+      style={{ opacity }}
+      aria-hidden
+    >
+      <img
+        className="runner-motion-fallback"
+        src="/images/runner-motion.webp"
+        srcSet="/images/runner-motion.webp 1x, /images/runner-motion@2x.webp 2x"
+        alt=""
+        draggable={false}
+      />
+      <svg
+        className="runner-motion-live"
+        viewBox="0 0 1200 800"
+        preserveAspectRatio={layout.align}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        {layout.runners.map((runner) => {
+          const placement = `translate(${runner.x} ${runner.y}) rotate(${runner.rot + rotate}) scale(${runner.scale * scale}) translate(-367 -367)${flip ? " scale(-1 1) translate(-736 0)" : ""}`;
+          const fill = `url(#runner-grad-${runner.grad})`;
+          const hoverLayers = variant === "hero";
+          return (
+            <g key={`${runner.x}-${runner.y}`} opacity={runner.opacity}>
+              <g
+                className={hoverLayers ? "runner-layer runner-layer-streak" : undefined}
+                transform={hoverLayers ? undefined : `translate(${trail * 300} 0)`}
+                opacity={hoverLayers ? undefined : 0.5}
+              >
+                <use
+                  href="#runner-silhouette"
+                  fill={fill}
+                  filter="url(#runner-streak)"
+                  transform={placement}
+                />
+              </g>
+              <g
+                className={hoverLayers ? "runner-layer runner-layer-mid" : undefined}
+                transform={hoverLayers ? undefined : `translate(${trail * 90} 0)`}
+                opacity={hoverLayers ? undefined : 0.55}
+              >
+                <use
+                  href="#runner-silhouette"
+                  fill={fill}
+                  filter="url(#runner-mid)"
+                  transform={placement}
+                />
+              </g>
+              <g className={hoverLayers ? "runner-layer runner-layer-core" : undefined}>
+                <use
+                  href="#runner-silhouette"
+                  fill={fill}
+                  filter="url(#runner-core)"
+                  opacity={hoverLayers ? undefined : 0.65}
+                  transform={placement}
+                />
+              </g>
+            </g>
+          );
+        })}
+        {variant !== "hero" && (
+          <rect width="1200" height="800" filter="url(#runner-paper)" />
+        )}
+      </svg>
+    </div>
+  );
+}
