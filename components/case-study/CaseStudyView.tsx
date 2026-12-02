@@ -53,12 +53,12 @@ export function CaseStudyView({ study, next }: CaseStudyViewProps) {
             </dl>
           </div>
           <div className="flex w-full min-w-0 flex-col items-center">
-            <div className="relative w-full">
+            <div className="w-full">
               <HeroMedia study={study} />
-              {study.slug === "helping-hands" ? <LoadNote /> : null}
             </div>
             {study.liveUrl ? (
               <div className="relative mt-6 flex w-full max-w-full flex-col items-center sm:w-fit sm:items-start">
+                {study.slug === "helping-hands" ? <LoadNote /> : null}
                 <Button href={study.liveUrl} external icon="arrow">
                   {study.liveLabel ?? "See the live website"}
                 </Button>

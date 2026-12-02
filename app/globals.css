@@ -1264,10 +1264,10 @@
   backdrop-filter: blur(32px) saturate(1.8);
 }
 
-/* Helping Hands. The arrow tip is the rightmost ink in the note (320, 89
-   of 330×134). On the two-column hero that tip sits on the laptop’s left
-   bezel (x=135, low on the screen at y=620 of the 1300×800 poster).
-   Below that layout the note would cover the mockup, so it stays hidden. */
+/* Helping Hands. On a wide screen the note sits to the left of the live-site
+   button, which is where it was before the small-screen placement. The arrow
+   tip is the rightmost ink (320, 89 of 330×134). It stays hidden below the
+   two-column hero, where it would cover the mockup. */
 .load-note {
   display: none;
 }
@@ -1281,8 +1281,8 @@
     height: auto;
     width: 12rem;
     max-width: none;
-    left: calc(135 / 1300 * 100% - 12rem * 320 / 330);
-    top: calc(620 / 800 * 100% - 12rem * 89 / 330);
+    top: 0;
+    right: calc(100% - 12rem * 10 / 330 + 0.35rem);
   }
 }
 

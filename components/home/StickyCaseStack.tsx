@@ -90,26 +90,28 @@ export function StickyCaseStack({ studies, title }: StickyCaseStackProps) {
             }
           >
             <div className="mx-auto grid w-full max-w-[var(--page-max)] items-center gap-10 px-[var(--page-gutter)] py-10 md:grid-cols-2 md:gap-14 md:py-14">
-              {/* Text on left */}
-              <div className="relative min-w-0 max-w-xl md:order-1">
-                <h2 className="text-h1">
-                  <Link
-                    href={`/work/${study.slug}`}
-                    className="text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--runner-blue)]"
-                  >
-                    {highlightMetrics(study.title)}
-                  </Link>
-                </h2>
-                <p className="mt-5 text-body text-text-muted">{study.summary}</p>
-                <div className="mt-8">
+              {/* On a narrow screen: title, mockup, then the button. Wide screens keep the text column together. */}
+              <div className="contents max-w-xl md:block md:min-w-0">
+                <div className="order-1 min-w-0">
+                  <h2 className="text-h1">
+                    <Link
+                      href={`/work/${study.slug}`}
+                      className="text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--runner-blue)]"
+                    >
+                      {highlightMetrics(study.title)}
+                    </Link>
+                  </h2>
+                  <p className="mt-5 text-body text-text-muted">{study.summary}</p>
+                </div>
+                <div className="order-3 md:mt-8">
                   <Button href={`/work/${study.slug}`} variant="secondary" icon="arrow">
                     Read case study
                   </Button>
                 </div>
               </div>
 
-              {/* Image on right */}
-              <div className="relative min-w-0 max-w-full md:order-2">
+              {/* Image on right, between the title and the button when stacked. */}
+              <div className="relative order-2 min-w-0 max-w-full md:order-none">
                 <div
                   aria-hidden
                   className="pointer-events-none absolute left-1/2 top-1/2 h-[min(70%,28rem)] w-[min(90%,28rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color-mix(in_srgb,var(--accent)_24%,var(--bg))] opacity-85 blur-0"
