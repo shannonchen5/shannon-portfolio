@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RunnerMotion } from "@/components/art/RunnerMotion";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
@@ -17,7 +18,10 @@ export default function ContactPage() {
   return (
     <>
       <HeroTitle>Contact Me</HeroTitle>
-      <div className="pb-16 pt-14 sm:pb-24">
+      <div className="relative pb-16 pt-14 sm:pb-24">
+        <div className="pointer-events-none absolute right-[var(--page-gutter)] top-0 h-32 w-[clamp(7rem,16vw,12rem)]">
+          <RunnerMotion variant="accent" />
+        </div>
         <div className="mx-auto w-full max-w-[var(--page-max)] px-[var(--page-gutter)]">
           <FadeIn>
             <div className="grid min-w-0 items-start gap-14 lg:grid-cols-2 lg:gap-x-20 xl:gap-x-28">
@@ -31,7 +35,7 @@ export default function ContactPage() {
                     <div>
                       <p className="text-eyebrow text-text-muted">Email</p>
                       <div className="mt-4">
-                        <Button href={contactDraftHref(site.email)}>
+                        <Button href={contactDraftHref(site.email)} variant="secondary" icon="arrow">
                           {site.email}
                         </Button>
                       </div>
@@ -44,7 +48,7 @@ export default function ContactPage() {
                             href={linkedin.href}
                             variant="secondary"
                             external
-                            showArrow
+                            icon="arrow"
                           >
                             Let&apos;s Connect
                           </Button>
@@ -58,7 +62,7 @@ export default function ContactPage() {
                           href={site.resume.href}
                           variant="secondary"
                           external
-                          showArrow
+                          icon="arrow"
                         >
                           Resume
                         </Button>

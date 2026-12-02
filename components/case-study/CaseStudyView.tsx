@@ -9,7 +9,9 @@ import { CaseStudyBrand } from "./CaseStudyBrand";
 import { CaseStudyHero } from "./CaseStudyHero";
 import { FlowMediaSection } from "./FlowMediaSection";
 import { ProgressTimeline } from "./ProgressTimeline";
+import { RunnerCard } from "@/components/case-study/RunnerCard";
 import { Button } from "@/components/ui/Button";
+import { highlightMetrics } from "@/components/ui/highlight";
 
 type CaseStudyViewProps = {
   study: CaseStudy;
@@ -38,10 +40,10 @@ export function CaseStudyView({ study, next }: CaseStudyViewProps) {
         <div className="grid w-full min-w-0 items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-x-16 xl:gap-x-20">
           <div className="@container min-w-0">
             <h1
-              className="link-highlight link-highlight-lg pb-[0.08em] text-case-hero text-plum"
+              className="pb-[0.08em] text-case-hero text-plum"
               style={{ fontSize: "clamp(1.85rem, 11cqi, 5.25rem)" }}
             >
-              {study.title}
+              {highlightMetrics(study.title)}
             </h1>
             <dl className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 min-[420px]:grid-cols-2 sm:mt-12 sm:gap-x-16 sm:gap-y-10">
               <Meta label="Role" value={study.role} />
@@ -57,7 +59,7 @@ export function CaseStudyView({ study, next }: CaseStudyViewProps) {
             {study.liveUrl ? (
               <div className="relative mt-6 flex w-full max-w-full flex-col items-center sm:w-fit sm:items-start">
                 {study.slug === "helping-hands" ? <LoadNote /> : null}
-                <Button href={study.liveUrl} external className="max-w-full">
+                <Button href={study.liveUrl} external icon="arrow">
                   {study.liveLabel ?? "See the live website"}
                 </Button>
               </div>
@@ -73,7 +75,7 @@ export function CaseStudyView({ study, next }: CaseStudyViewProps) {
           {overview ? (
             <section
               id={overview.id}
-              className="border-b border-border pb-16 pt-10 sm:pb-20 sm:pt-12"
+              className="pb-16 pt-10 sm:pb-20 sm:pt-12"
             >
               <SectionBody section={overview} />
             </section>
@@ -83,33 +85,21 @@ export function CaseStudyView({ study, next }: CaseStudyViewProps) {
             <section
               key={section.id}
               id={section.id}
-              className="border-b border-border py-16 last:border-b-0 sm:py-20"
+              className="py-16 sm:py-20"
             >
               <SectionBody section={section} />
             </section>
           ))}
 
           {next ? (
-            <footer
-              data-brand={next.brand}
-              className="mt-8 rounded-3xl border border-border bg-surface px-6 py-10 sm:px-10"
-            >
-              <p className="text-eyebrow text-text-muted">Next case study</p>
-              <h2 className="mt-3 text-h2">
-                <Link
-                  href={`/work/${next.slug}`}
-                  className="link-highlight link-highlight-lg text-plum"
-                >
-                  {next.title}
-                </Link>
-              </h2>
-              <p className="mt-3 max-w-xl text-body text-text-muted">
-                {next.summary}
-              </p>
-              <div className="mt-8">
-                <Button href={`/work/${next.slug}`}>View case study</Button>
-              </div>
-            </footer>
+            <div className="mt-8">
+              <RunnerCard
+                subtitle={next.summary}
+                title={next.title}
+                ctaLabel="View case study"
+                href={`/work/${next.slug}`}
+              />
+            </div>
           ) : null}
 
           <p className="mt-10 text-sm text-text-muted">
@@ -153,11 +143,7 @@ function LoadNote() {
       alt="takes a minute to load"
       width={330}
       height={134}
-      className="pointer-events-none mb-3 h-auto w-[min(12rem,100%)] max-w-full sm:absolute sm:mb-0 sm:w-48 sm:max-w-none"
-      style={{
-        top: "0",
-        right: "calc(100% - 12rem * 10 / 330 + 0.35rem)",
-      }}
+      className="load-note"
     />
   );
 }

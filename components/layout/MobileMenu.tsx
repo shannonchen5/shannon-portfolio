@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
@@ -11,9 +12,14 @@ import { easeOut } from "@/lib/motion";
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const reduced = useReducedMotion();
   const menuId = useId();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     // Lock the document element, not the body. Overflow on the body breaks
@@ -29,7 +35,7 @@ export function MobileMenu() {
     <div className="md:hidden">
       <button
         type="button"
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white"
+        className="site-nav-menu"
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={open ? "Close menu" : "Open menu"}
@@ -58,42 +64,47 @@ export function MobileMenu() {
         </span>
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id={menuId}
-            key={pathname}
-            className="fixed inset-x-0 top-16 bottom-0 z-40 bg-bg px-[var(--page-gutter)] py-8"
-            initial={reduced ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: easeOut }}
-          >
-            <ul className="flex flex-col gap-2">
-              {site.nav.map((item) => {
-                const active = isNavItemActive(pathname, item.href);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className={cn(
-                        "block rounded-2xl px-4 py-3 text-2xl font-semibold tracking-tight transition-colors",
-                        active
-                          ? "bg-accent-tint text-plum"
-                          : "text-text hover:bg-surface",
-                      )}
-                      aria-current={active ? "page" : undefined}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {mounted
+        ? createPortal(
+            <AnimatePresence>
+              {open && (
+                <motion.div
+                  id={menuId}
+                  key={pathname}
+                  className="site-nav-sheet fixed inset-x-0 top-16 bottom-0 z-40 px-[var(--page-gutter)] py-8"
+                  initial={reduced ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={reduced ? undefined : { opacity: 0 }}
+                  transition={{ duration: 0.25, ease: easeOut }}
+                >
+                  <ul className="flex flex-col gap-2">
+                    {site.nav.map((item) => {
+                      const active = isNavItemActive(pathname, item.href);
+                      return (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setOpen(false)}
+                            className={cn(
+                              "block rounded-2xl px-4 py-3 text-2xl font-semibold tracking-tight transition-colors",
+                              active
+                                ? "bg-accent-tint text-plum"
+                                : "text-text hover:bg-surface",
+                            )}
+                            aria-current={active ? "page" : undefined}
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </motion.div>
+              )}
+            </AnimatePresence>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }
