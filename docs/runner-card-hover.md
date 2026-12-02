@@ -10,11 +10,21 @@ Set the rest transforms in CSS, not as SVG `transform` attributes, or the layers
 - mid: `translate(-75px, 4px)`
 - core: `translate(0, 0)`
 
-## Hover and focus
+## Pointer over the image
+
+The shift runs while the pointer is inside that runner’s image, from any side. Leaving the image returns the rest position. The artwork does not take pointer hits, so type and buttons on top of it still receive clicks. This is every grainy runner: the hero, the footer, the contact accent, the runner card, and the style-guide figures.
+
+Card and footer runners:
 
 - streak: `translateX(-60px)`
 - mid: `translateX(-26px)`
 - core: `translateX(10px)`
+
+Hero, footer-band, and accent runners use the same timing on the wide viewBox:
+
+- streak: `translate(-6%, 0)` from `translate(-25%, 1%)`
+- mid: `translate(-2%, 0)` from `translate(-7.5%, 0.5%)`
+- core: `translate(1%, 0)` from `translate(0, 0)`
 
 ## CTA
 
