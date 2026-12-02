@@ -27,11 +27,8 @@ function CaseStudiesHeading({ title }: { title: string }) {
 
 export function StickyCaseStack({ studies, title }: StickyCaseStackProps) {
   const reduced = useReducedMotion();
-  const headerRef = useRef<HTMLDivElement>(null);
   const lastCardRef = useRef<HTMLElement>(null);
-  const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const [lastCardHeight, setLastCardHeight] = useState<number | null>(null);
-  const [reachedHeader, setReachedHeader] = useState<boolean[]>([]);
 
   useLayoutEffect(() => {
     const card = lastCardRef.current;
@@ -45,48 +42,13 @@ export function StickyCaseStack({ studies, title }: StickyCaseStackProps) {
     return () => observer.disconnect();
   }, [reduced, studies]);
 
-  useLayoutEffect(() => {
-    if (reduced) return;
-
-    let frame = 0;
-    const measure = () => {
-      const headerBottom =
-        headerRef.current?.getBoundingClientRect().bottom ?? 64;
-      const next = studies.map((_, index) => {
-        if (index === 0) return false;
-        const top = cardRefs.current[index]?.getBoundingClientRect().top;
-        if (top == null) return false;
-        return top <= headerBottom + 1;
-      });
-      setReachedHeader((prev) =>
-        prev.length === next.length && prev.every((value, index) => value === next[index])
-          ? prev
-          : next,
-      );
-    };
-
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
-    };
-
-    measure();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [reduced, studies]);
-
   if (studies.length === 0) return null;
 
   return (
     <div className="relative">
       {title ? (
         reduced ? (
-          <div className="flex h-16 items-center border-t border-border bg-bg">
+          <div className="flex h-16 items-center bg-bg">
             <CaseStudiesHeading title={title} />
           </div>
         ) : (
@@ -96,10 +58,7 @@ export function StickyCaseStack({ studies, title }: StickyCaseStackProps) {
               className="pointer-events-none absolute inset-x-0 top-0 z-40"
               style={{ bottom: lastCardHeight ?? "100svh" }}
             >
-              <div
-                ref={headerRef}
-                className="pointer-events-auto sticky top-16 flex h-16 items-center border-t border-border bg-bg"
-              >
+              <div className="pointer-events-auto sticky top-16 flex h-16 items-center bg-bg">
                 <CaseStudiesHeading title={title} />
               </div>
             </div>
@@ -113,10 +72,7 @@ export function StickyCaseStack({ studies, title }: StickyCaseStackProps) {
         return (
           <article
             key={study.slug}
-            ref={(node) => {
-              cardRefs.current[index] = node;
-              if (isLast) lastCardRef.current = node;
-            }}
+            ref={isLast ? lastCardRef : undefined}
             data-brand={study.brand}
             className={cn(
               "flex items-start bg-bg",
@@ -124,9 +80,6 @@ export function StickyCaseStack({ studies, title }: StickyCaseStackProps) {
                 ? "relative top-auto"
                 : "relative md:sticky md:min-h-[100svh]",
               !reduced && (title ? "md:top-32" : "md:top-16"),
-              index > 0 &&
-                (reduced || !reachedHeader[index]) &&
-                "border-t border-border/60",
             )}
             style={
               reduced

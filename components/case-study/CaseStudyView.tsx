@@ -75,7 +75,7 @@ export function CaseStudyView({ study, next }: CaseStudyViewProps) {
           {overview ? (
             <section
               id={overview.id}
-              className="border-b border-border pb-16 pt-10 sm:pb-20 sm:pt-12"
+              className="pb-16 pt-10 sm:pb-20 sm:pt-12"
             >
               <SectionBody section={overview} />
             </section>
@@ -85,7 +85,7 @@ export function CaseStudyView({ study, next }: CaseStudyViewProps) {
             <section
               key={section.id}
               id={section.id}
-              className="border-b border-border py-16 last:border-b-0 sm:py-20"
+              className="py-16 sm:py-20"
             >
               <SectionBody section={section} />
             </section>
