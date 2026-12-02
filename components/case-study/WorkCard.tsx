@@ -44,9 +44,15 @@ export function WorkCard({ study, index = 0, layout = "default" }: WorkCardProps
           <p className="mt-4 max-w-xl text-body text-text-muted">{study.summary}</p>
           {keyStat ? (
             <p className="mt-4 text-sm font-semibold text-text">
-              <span className="hl">
-                {keyStat.value} {keyStat.label}
-              </span>
+              {keyStat.value === "8%" || keyStat.value === "5%" ? (
+                <>
+                  {keyStat.value} {keyStat.label}
+                </>
+              ) : (
+                <span className="hl">
+                  {keyStat.value} {keyStat.label}
+                </span>
+              )}
             </p>
           ) : null}
         </div>
