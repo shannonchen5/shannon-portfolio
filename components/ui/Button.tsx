@@ -8,6 +8,8 @@ type CommonProps = {
   variant?: Variant;
   /** Trailing arrow. Used on primary “Contact Me” and the case-study card. */
   icon?: "arrow";
+  /** Clear glass, so color behind the pill shows through. Used on the hero. */
+  glass?: boolean;
   disabled?: boolean;
   className?: string;
 };
@@ -31,8 +33,29 @@ type ButtonAsSpan = CommonProps & {
 
 export type ButtonProps = ButtonAsLink | ButtonAsButton | ButtonAsSpan;
 
-function classesFor(variant: Variant, disabled: boolean | undefined, className?: string) {
-  return cn("btn", variant === "secondary" ? "btn--secondary" : "btn--primary", disabled && "is-disabled", className);
+const GLOW_COUNT = 5;
+
+/** Stable from the label and link, so each call to action gets its own shift. */
+function glowIndex(key: string) {
+  let hash = 0;
+  for (let i = 0; i < key.length; i++) hash = (hash * 33 + key.charCodeAt(i)) >>> 0;
+  return hash % GLOW_COUNT;
+}
+
+function classesFor(
+  variant: Variant,
+  disabled: boolean | undefined,
+  className: string | undefined,
+  glass: boolean,
+  glowKey: string,
+) {
+  return cn(
+    "btn",
+    glass ? "btn--glass" : `btn-glow-${glowIndex(glowKey)}`,
+    variant === "secondary" ? "btn--secondary" : "btn--primary",
+    disabled && "is-disabled",
+    className,
+  );
 }
 
 function Arrow() {
@@ -69,7 +92,15 @@ function Face({
 
 export function Button(props: ButtonProps) {
   const variant = props.variant ?? "primary";
-  const classes = classesFor(variant, props.disabled, props.className);
+  const href = "href" in props ? props.href : undefined;
+  const label = typeof props.children === "string" ? props.children : "";
+  const classes = classesFor(
+    variant,
+    props.disabled,
+    props.className,
+    props.glass === true,
+    `${href ?? ""}|${variant}|${props.icon ?? ""}|${label}`,
+  );
   const face = <Face icon={props.icon}>{props.children}</Face>;
 
   if ("as" in props && props.as === "span") {
@@ -119,7 +150,7 @@ export function Button(props: ButtonProps) {
   const domProps = Object.fromEntries(
     Object.entries(buttonProps).filter(
       ([key]) =>
-        !["children", "variant", "icon", "className", "type", "disabled", "onClick", "href", "as"].includes(key),
+        !["children", "variant", "icon", "glass", "className", "type", "disabled", "onClick", "href", "as"].includes(key),
     ),
   );
   return (

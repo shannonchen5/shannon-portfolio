@@ -185,7 +185,8 @@ export default function StyleGuidePage() {
         <div className="mt-8 max-w-2xl text-body text-text">
           <p>Layers, back to front:</p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
-            <li>Lavender-to-pink glow inside the glass. Primary and secondary use the same fill.</li>
+            <li>Lavender-to-pink glow inside the glass. The angle and stops shift slightly from one button to the next.</li>
+            <li>Hero buttons are the exception: clear glass, so the runner color shows through.</li>
             <li>Backdrop blur 22px, saturate 1.8. The blur is not animated.</li>
             <li>Specular highlight, a white sheen along the top that slides on hover.</li>
             <li>1px light rim. A soft neutral shadow sits under the pill.</li>
@@ -201,7 +202,7 @@ export default function StyleGuidePage() {
           <div className="rounded-[var(--radius-media)] border border-border p-4">
             <p className="text-eyebrow text-text">Do</p>
             <p className="mt-3 text-body text-text">
-              Keep the lavender-to-pink glow inside the glass, with the white sheen and rim on top.
+              Keep the glow inside the glass. On the hero, leave the glass clear so the runner shows through.
             </p>
           </div>
           <div className="rounded-[var(--radius-media)] border border-border p-4">

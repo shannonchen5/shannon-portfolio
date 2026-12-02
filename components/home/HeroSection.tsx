@@ -47,10 +47,10 @@ export function HeroSection({
               </div>
               <p className="relative z-10 text-body text-text-muted">{intro}</p>
               <div className="btn-row relative z-10 mt-[var(--hero-gap)]">
-                <Button href="#work" icon="arrow">
+                <Button href="#work" icon="arrow" glass>
                   See selected work
                 </Button>
-                <Button href="/contact" variant="secondary">
+                <Button href="/contact" variant="secondary" glass>
                   Contact
                 </Button>
               </div>
