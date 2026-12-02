@@ -11,7 +11,6 @@ import { FlowMediaSection } from "./FlowMediaSection";
 import { ProgressTimeline } from "./ProgressTimeline";
 import { RunnerCard } from "@/components/case-study/RunnerCard";
 import { Button } from "@/components/ui/Button";
-import { highlightMetrics } from "@/components/ui/highlight";
 
 type CaseStudyViewProps = {
   study: CaseStudy;
@@ -43,7 +42,7 @@ export function CaseStudyView({ study, next }: CaseStudyViewProps) {
               className="pb-[0.08em] text-case-hero text-plum"
               style={{ fontSize: "clamp(1.85rem, 11cqi, 5.25rem)" }}
             >
-              {highlightMetrics(study.title)}
+              {study.title}
             </h1>
             <dl className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 min-[420px]:grid-cols-2 sm:mt-12 sm:gap-x-16 sm:gap-y-10">
               <Meta label="Role" value={study.role} />

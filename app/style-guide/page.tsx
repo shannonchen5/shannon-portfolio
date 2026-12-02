@@ -275,7 +275,7 @@ export default function StyleGuidePage() {
           </li>
           <li className="rounded-[var(--radius-media)] border border-border p-4">
             <span className="text-eyebrow text-text-muted">2 · Title</span>
-            <p className="mt-2">Current heading font. Metrics use .hl, then .hl--cool.</p>
+            <p className="mt-2">Current heading font, including the percentages.</p>
           </li>
           <li className="rounded-[var(--radius-media)] border border-border p-4">
             <span className="text-eyebrow text-text-muted">3 · CTA</span>
