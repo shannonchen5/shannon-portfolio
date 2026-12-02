@@ -67,50 +67,76 @@ function Face({
   );
 }
 
+/** Grainy color sits behind the glass so the blur mushes it. */
+function Spot({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="cta-spot">
+      <span className="cta-wash" aria-hidden="true">
+        <span className="cta-blob cta-blob-a" />
+        <span className="cta-blob cta-blob-b" />
+        <span className="cta-blob cta-blob-c" />
+      </span>
+      {children}
+    </span>
+  );
+}
+
 export function Button(props: ButtonProps) {
   const variant = props.variant ?? "primary";
   const classes = classesFor(variant, props.disabled, props.className);
   const face = <Face icon={props.icon}>{props.children}</Face>;
 
   if ("as" in props && props.as === "span") {
-    return <span className={classes}>{face}</span>;
+    return (
+      <Spot>
+        <span className={classes}>{face}</span>
+      </Spot>
+    );
   }
 
   if ("href" in props && props.href) {
     const { href, external, onClick, disabled } = props;
     if (disabled) {
       return (
-        <a
-          href={href}
-          className={classes}
-          aria-disabled="true"
-          onClick={(event) => {
-            event.preventDefault();
-            onClick?.(event);
-          }}
-        >
-          {face}
-        </a>
+        <Spot>
+          <a
+            href={href}
+            className={classes}
+            aria-disabled="true"
+            onClick={(event) => {
+              event.preventDefault();
+              onClick?.(event);
+            }}
+          >
+            {face}
+          </a>
+        </Spot>
       );
     }
     if (href.startsWith("mailto:") || href.startsWith("tel:")) {
       return (
-        <a href={href} className={classes} onClick={onClick}>
-          {face}
-        </a>
+        <Spot>
+          <a href={href} className={classes} onClick={onClick}>
+            {face}
+          </a>
+        </Spot>
       );
     }
     if (external || href.startsWith("http")) {
       return (
-        <a href={href} className={classes} target="_blank" rel="noopener noreferrer" onClick={onClick}>
-          {face}
-        </a>
+        <Spot>
+          <a href={href} className={classes} target="_blank" rel="noopener noreferrer" onClick={onClick}>
+            {face}
+          </a>
+        </Spot>
       );
     }
     return (
-      <Link href={href} className={classes} onClick={onClick}>
-        {face}
-      </Link>
+      <Spot>
+        <Link href={href} className={classes} onClick={onClick}>
+          {face}
+        </Link>
+      </Spot>
     );
   }
 
@@ -123,15 +149,17 @@ export function Button(props: ButtonProps) {
     ),
   );
   return (
-    <button
-      type={type}
-      className={classes}
-      disabled={disabled}
-      aria-disabled={disabled || undefined}
-      onClick={onClick}
-      {...domProps}
-    >
-      {face}
-    </button>
+    <Spot>
+      <button
+        type={type}
+        className={classes}
+        disabled={disabled}
+        aria-disabled={disabled || undefined}
+        onClick={onClick}
+        {...domProps}
+      >
+        {face}
+      </button>
+    </Spot>
   );
 }

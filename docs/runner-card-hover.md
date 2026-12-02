@@ -18,7 +18,7 @@ Set the rest transforms in CSS, not as SVG `transform` attributes, or the layers
 
 ## CTA
 
-The label is a non-interactive secondary button with the arrow, filled with the cool highlight grain. Hovering or focusing the card uses the same button hover: scale `1.035`, and the arrow moves `5px`.
+The label is a non-interactive secondary glass button with the arrow. Grainy radial color sits under the glass. Hovering or focusing the card uses the same button hover: scale `1.035`, the highlight slides, and the arrow moves `5px`.
 
 ## Reduced motion
 
