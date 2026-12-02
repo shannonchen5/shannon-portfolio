@@ -1257,6 +1257,15 @@
 }
 }
 
+/* The glass bar is too thin to read on a phone, so the small-screen nav uses the page color. */
+@media (max-width: 47.99rem) {
+  .site-nav,
+  .site-nav.is-scrolled,
+  .site-nav-sheet {
+    background-color: var(--bg);
+  }
+}
+
 /* Solid charcoal titles, including on brand pages. */
 .text-plum,
 .hover\:text-plum:hover,
